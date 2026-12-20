@@ -314,7 +314,7 @@
     text-align: center; padding: 0 8px 8px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     margin-bottom: 8px;
-    max-height: 48px; overflow: hidden;
+    max-height: 76px; overflow-y: auto;
   }
   .dock-controls {
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px;
@@ -358,7 +358,7 @@
   <!-- CHẾ ĐỘ 1: ĐIỆN ẢNH 4D -->
   <section id="view-cinema" class="mode-view">
     <div class="hero">
-      <span class="tag">Chế độ Điện Ảnh 4D · Thân · 20/12/2026 11:47 · DRHAODUONG</span>
+      <span class="tag">Chế độ Điện Ảnh 4D · Thân · 20/12/2026 14:15 · DRHAODUONG</span>
       <h1>Bản Đồ 60 Giây Soi Chiếu Thân – Tâm – Trí</h1>
       <p class="lead">Học liệu tương tác 4D giúp bạn nhìn lại cỗ xe đời người, giữ gốc bonsai vững vàng giữa nhịp sống bận rộn.</p>
     </div>
@@ -588,7 +588,7 @@
         <text x="148" y="84" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="14">Soi ba đồng hồ Thân – Tâm – Trí</text>
         <text x="148" y="106" text-anchor="middle" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="12">Hiểu đúng gốc rễ trước khi làm</text>
 
-        <polygon points="292,75 322,60 322,69 322,81 322,90" fill="#D4AF37" transform="rotate(180 307 75)"/>
+        <polygon points="326,75 310,65 310,85" fill="#D4AF37"/>
         <line x1="286" y1="75" x2="318" y2="75" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
 
         <rect x="330" y="20" width="260" height="110" rx="16" fill="#172E4E" stroke="#D4AF37" stroke-width="2"/>
@@ -596,7 +596,7 @@
         <text x="460" y="84" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="14">Ly nước ấm &amp; 10 phút yên tĩnh</text>
         <text x="460" y="106" text-anchor="middle" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="12">Liên hệ ngay vào đời sống thật</text>
 
-        <polygon points="604,75 634,60 634,69 634,81 634,90" fill="#10B981" transform="rotate(180 619 75)"/>
+        <polygon points="638,75 622,65 622,85" fill="#10B981"/>
         <line x1="598" y1="75" x2="630" y2="75" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
 
         <rect x="642" y="20" width="260" height="110" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
@@ -782,7 +782,7 @@
 </div>
 
 <script>
-const NARRATION_TEXT = "Bản Đồ 60 Giây Soi Chiếu Thân – Tâm – Trí. Bản chất: Cỗ xe đời người muốn đi xa bền bỉ cần ba đồng hồ sáng rõ: Thân vững, Tâm tĩnh và Trí thông.. Ví dụ: Mỗi sáng thức dậy, trước khi mở mạng xã hội, hãy uống một ngụm nước ấm và tự chấm điểm ba trục từ 1 đến 10.. Ứng dụng: Chạm lật từng thẻ 3D bên dưới, bật bút vẽ để ghi chú trực tiếp hoặc bấm Đọc Giọng AI để nghe chậm trước giờ làm việc.. Bảo dưỡng định kỳ mỗi ngày: Ngủ đủ giấc, thở chậm và đi bộ nhẹ giúp cỗ xe đời người vận hành êm ái dài lâu. Ưu tiên Ô 2 Kim Cương: Dành 30 phút đầu ngày cho việc quan trọng nhưng chưa khẩn cấp: sức bền, gia đình, tri thức. Quy tắc 80–10–10 tinh gọn: Bạn giữ 10% ý định và 10% duyệt cuối; phần việc lặp lại ở giữa để hệ thống hỗ trợ.";
+const NARRATION_TEXT = "Bản Đồ 60 Giây Soi Chiếu Thân – Tâm – Trí. Bản chất: Cỗ xe đời người muốn đi xa bền bỉ cần ba đồng hồ sáng rõ: Thân vững, Tâm tĩnh và Trí thông. Ví dụ: Mỗi sáng thức dậy, trước khi mở mạng xã hội, hãy uống một ngụm nước ấm và tự chấm điểm ba trục từ 1 đến 10. Ứng dụng: Chạm lật từng thẻ 3D bên dưới, bật bút vẽ để ghi chú trực tiếp hoặc bấm Đọc Giọng AI để nghe chậm trước giờ làm việc. Bảo dưỡng định kỳ mỗi ngày: Ngủ đủ giấc, thở chậm và đi bộ nhẹ giúp cỗ xe đời người vận hành êm ái dài lâu. Ưu tiên Ô 2 Kim Cương: Dành 30 phút đầu ngày cho việc quan trọng nhưng chưa khẩn cấp: sức bền, gia đình, tri thức. Quy tắc 80–10–10 tinh gọn: Bạn giữ 10% ý định và 10% duyệt cuối; phần việc lặp lại ở giữa để hệ thống hỗ trợ.";
 
 const MODE_LABELS = {
   cinema: "Đang ở chế độ Điện Ảnh 4D — chạm từng thẻ 3D để lật từ lầm tưởng sang bản chất.",

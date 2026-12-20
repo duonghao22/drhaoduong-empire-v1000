@@ -68,8 +68,14 @@ def build_4d_html(
         </div>""")
 
     narr_script = nfc(
-        f"{title}. Bản chất: {essence}. Ví dụ: {example}. Ứng dụng: {application}. "
-        + " ".join(f"{c['back_title']}: {c['back_body']}" for c in cards)
+        f"{title.strip().rstrip('.')}. "
+        f"Bản chất: {essence.strip().rstrip('.')}. "
+        f"Ví dụ: {example.strip().rstrip('.')}. "
+        f"Ứng dụng: {application.strip().rstrip('.')}. "
+        + " ".join(
+            f"{c['back_title'].strip().rstrip('.')}: {c['back_body'].strip().rstrip('.')}."
+            for c in cards
+        )
     )
 
     doc = f"""<!DOCTYPE html>
@@ -388,7 +394,7 @@ def build_4d_html(
     text-align: center; padding: 0 8px 8px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.22);
     margin-bottom: 8px;
-    max-height: 48px; overflow: hidden;
+    max-height: 76px; overflow-y: auto;
   }}
   .dock-controls {{
     display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px;
@@ -614,7 +620,7 @@ def build_4d_html(
         <text x="148" y="84" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="14">Soi ba đồng hồ Thân – Tâm – Trí</text>
         <text x="148" y="106" text-anchor="middle" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="12">Hiểu đúng gốc rễ trước khi làm</text>
 
-        <polygon points="292,75 322,60 322,69 322,81 322,90" fill="#D4AF37" transform="rotate(180 307 75)"/>
+        <polygon points="326,75 310,65 310,85" fill="#D4AF37"/>
         <line x1="286" y1="75" x2="318" y2="75" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
 
         <rect x="330" y="20" width="260" height="110" rx="16" fill="#172E4E" stroke="#D4AF37" stroke-width="2"/>
@@ -622,7 +628,7 @@ def build_4d_html(
         <text x="460" y="84" text-anchor="middle" fill="#F8FAFC" font-family="Be Vietnam Pro, sans-serif" font-size="14">Ly nước ấm &amp; 10 phút yên tĩnh</text>
         <text x="460" y="106" text-anchor="middle" fill="#94A3B8" font-family="Be Vietnam Pro, sans-serif" font-size="12">Liên hệ ngay vào đời sống thật</text>
 
-        <polygon points="604,75 634,60 634,69 634,81 634,90" fill="#10B981" transform="rotate(180 619 75)"/>
+        <polygon points="638,75 622,65 622,85" fill="#10B981"/>
         <line x1="598" y1="75" x2="630" y2="75" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
 
         <rect x="642" y="20" width="260" height="110" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
