@@ -102,10 +102,12 @@ def build_4d_html(
     --font-head: 'Lora', 'Be Vietnam Pro', serif;
     --font-body: 'Be Vietnam Pro', 'Inter', 'Segoe UI', Arial, sans-serif;
     --font-sketch: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+    --fs: 16px;
   }}
   * {{ box-sizing: border-box; }}
-  img {{ max-width: 100%; height: auto; object-fit: contain; }}
-  html {{ scroll-behavior: smooth; }}
+  img, svg {{ max-width: 100%; height: auto; }}
+  img {{ object-fit: contain; }}
+  html {{ scroll-behavior: smooth; font-size: var(--fs); }}
   body {{
     margin: 0;
     font-family: var(--font-body);
@@ -239,7 +241,7 @@ def build_4d_html(
   body.mode-real h1 {{ color: #0F172A; }}
   body.mode-info h1 {{ color: #38BDF8; }}
   body.mode-sketch h1 {{ font-family: var(--font-sketch); color: #7C2D12; font-size: clamp(30px, 4.2vw, 46px); }}
-  .lead {{ color: var(--muted); font-size: 16px; margin: 0; max-width: 780px; }}
+  .lead {{ color: var(--muted); font-size: 1rem; margin: 0; max-width: 780px; }}
 
   /* Grid 3 cột */
   .grid-3 {{
@@ -253,10 +255,10 @@ def build_4d_html(
     padding: 20px;
   }}
   .info-card h2 {{
-    font-family: var(--font-head); font-size: 18px; color: var(--emerald); margin: 0 0 8px;
+    font-family: var(--font-head); font-size: 1.125rem; color: var(--emerald); margin: 0 0 8px;
   }}
   body.mode-real .info-card h2 {{ color: #047857; }}
-  .info-card p {{ margin: 0; font-size: 15px; }}
+  .info-card p {{ margin: 0; font-size: 0.94rem; }}
 
   .section-title {{
     font-family: var(--font-head); color: var(--gold); font-size: 22px; margin: 22px 0 14px;
@@ -296,9 +298,9 @@ def build_4d_html(
     font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; opacity: .92;
   }}
   .flip-front h3, .flip-back h3 {{
-    margin: 6px 0; font-size: 19px; font-family: var(--font-head); line-height: 1.35;
+    margin: 6px 0; font-size: 1.18rem; font-family: var(--font-head); line-height: 1.35;
   }}
-  .flip-front p, .flip-back p {{ margin: 0; font-size: 14.5px; line-height: 1.55; opacity: .96; }}
+  .flip-front p, .flip-back p {{ margin: 0; font-size: 0.92rem; line-height: 1.55; opacity: .96; }}
   .tap-hint {{ font-size: 12px; opacity: .88; text-align: right; font-weight: 600; }}
 
   /* Khung SVG trực quan */
@@ -326,8 +328,14 @@ def build_4d_html(
     color: #047857; background: #D1FAE5; padding: 5px 8px;
     border-radius: 8px; text-align: center;
   }}
-  .routine-item h3 {{ margin: 0 0 3px; font-size: 16px; color: #0F172A; font-family: var(--font-body); }}
-  .routine-item p {{ margin: 0; font-size: 14px; color: #334155; }}
+  .routine-item h3 {{ margin: 0 0 3px; font-size: 1rem; color: #0F172A; font-family: var(--font-body); }}
+  .routine-item p {{ margin: 0; font-size: 0.88rem; color: #334155; }}
+  .fs-group {{ display: inline-flex; align-items: center; gap: 4px; }}
+  .fs-btn {{
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; font-family: var(--font-body);
+  }}
+  .fs-btn.active {{ border-color: var(--gold); color: #0B1120; background: var(--gold); }}
 
   /* Mode Infographic — Metric cards */
   .kpi-row {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }}
@@ -432,6 +440,11 @@ def build_4d_html(
       <button class="mode-btn" data-mode="info" onclick="setMode('info', this)">Infographic</button>
       <button class="mode-btn" data-mode="art" onclick="setMode('art', this)">Bức Vẽ</button>
       <button class="mode-btn" data-mode="sketch" onclick="setMode('sketch', this)">Sketchnote</button>
+    </div>
+    <div class="fs-group" role="group" aria-label="Điều chỉnh cỡ chữ cho người 40 đến 65 tuổi">
+      <button class="fs-btn" data-fs="14" onclick="setFontSize(14)">A-</button>
+      <button class="fs-btn active" data-fs="16" onclick="setFontSize(16)">Chuẩn</button>
+      <button class="fs-btn" data-fs="19" onclick="setFontSize(19)">A+</button>
     </div>
   </div>
 </header>
@@ -826,6 +839,18 @@ const MODE_LABELS = {{
   art: "Đang ở chế độ Bức Vẽ — tranh minh họa ẩn dụ Cỗ xe đời người và gốc bonsai dưới nắng bình minh.",
   sketch: "Đang ở chế độ Sketchnote — sổ tay viết tay Patrick Hand, bật Bút Vẽ để khoanh trực tiếp!"
 }};
+
+function setFontSize(px) {{
+  document.documentElement.style.setProperty('--fs', px + 'px');
+  try {{ localStorage.setItem('drh_4d_fs', String(px)); }} catch (e) {{}}
+  document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.fs) === Number(px)));
+}}
+(function() {{
+  try {{
+    const saved = parseInt(localStorage.getItem('drh_4d_fs') || '16', 10);
+    if ([14, 16, 19].includes(saved)) setFontSize(saved);
+  }} catch (e) {{}}
+}})();
 
 function setMode(mode, btn) {{
   document.body.className = 'mode-' + mode;

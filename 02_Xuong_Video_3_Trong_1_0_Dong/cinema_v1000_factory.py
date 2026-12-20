@@ -391,6 +391,13 @@ async def run_factory(script_path: Path) -> None:
     build_grid_audit_7(ffmpeg_bin, out_9x16, durations, grid_jpg, fallback_cards=cards_v)
     print(f"[OK] Đã xuất lưới kiểm định 7 khung: {grid_jpg} ({grid_jpg.stat().st_size:,} bytes)")
 
+    # Đồng bộ bản tên chuẩn V1000.1 vào 02_Xuong_Video_Va_Nhac_0_Dong/output/
+    v1001_dir = BASE_DIR.parent / "02_Xuong_Video_Va_Nhac_0_Dong" / "output"
+    v1001_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(out_9x16, v1001_dir / "video_9x16.mp4")
+    shutil.copy2(out_16x9, v1001_dir / "video_16x9.mp4")
+    shutil.copy2(grid_jpg, v1001_dir / "grid_audit.jpg")
+
     # Cleanup temp audio chunks
     audio_list.unlink(missing_ok=True)
     for m in mp3s:
