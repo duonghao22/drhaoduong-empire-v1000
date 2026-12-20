@@ -1034,7 +1034,7 @@ def publish_post(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="DRHAODUONG 4D HTML Lesson Publisher (No Overwrite)")
-    parser.add_argument("--title", default="Shuhari #1: Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng")
+    parser.add_argument("--title", default="Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng")
     parser.add_argument("--group", default="Thân")
     parser.add_argument(
         "--summary",
