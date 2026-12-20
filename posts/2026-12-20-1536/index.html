@@ -21,10 +21,12 @@
     --font-head: 'Lora', 'Be Vietnam Pro', serif;
     --font-body: 'Be Vietnam Pro', 'Inter', 'Segoe UI', Arial, sans-serif;
     --font-sketch: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+    --fs: 16px;
   }
   * { box-sizing: border-box; }
-  img { max-width: 100%; height: auto; object-fit: contain; }
-  html { scroll-behavior: smooth; }
+  img, svg { max-width: 100%; height: auto; }
+  img { object-fit: contain; }
+  html { scroll-behavior: smooth; font-size: var(--fs); }
   body {
     margin: 0;
     font-family: var(--font-body);
@@ -158,7 +160,7 @@
   body.mode-real h1 { color: #0F172A; }
   body.mode-info h1 { color: #38BDF8; }
   body.mode-sketch h1 { font-family: var(--font-sketch); color: #7C2D12; font-size: clamp(30px, 4.2vw, 46px); }
-  .lead { color: var(--muted); font-size: 16px; margin: 0; max-width: 780px; }
+  .lead { color: var(--muted); font-size: 1rem; margin: 0; max-width: 780px; }
 
   /* Grid 3 cột */
   .grid-3 {
@@ -172,10 +174,10 @@
     padding: 20px;
   }
   .info-card h2 {
-    font-family: var(--font-head); font-size: 18px; color: var(--emerald); margin: 0 0 8px;
+    font-family: var(--font-head); font-size: 1.125rem; color: var(--emerald); margin: 0 0 8px;
   }
   body.mode-real .info-card h2 { color: #047857; }
-  .info-card p { margin: 0; font-size: 15px; }
+  .info-card p { margin: 0; font-size: 0.94rem; }
 
   .section-title {
     font-family: var(--font-head); color: var(--gold); font-size: 22px; margin: 22px 0 14px;
@@ -215,9 +217,9 @@
     font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; opacity: .92;
   }
   .flip-front h3, .flip-back h3 {
-    margin: 6px 0; font-size: 19px; font-family: var(--font-head); line-height: 1.35;
+    margin: 6px 0; font-size: 1.18rem; font-family: var(--font-head); line-height: 1.35;
   }
-  .flip-front p, .flip-back p { margin: 0; font-size: 14.5px; line-height: 1.55; opacity: .96; }
+  .flip-front p, .flip-back p { margin: 0; font-size: 0.92rem; line-height: 1.55; opacity: .96; }
   .tap-hint { font-size: 12px; opacity: .88; text-align: right; font-weight: 600; }
 
   /* Khung SVG trực quan */
@@ -245,8 +247,14 @@
     color: #047857; background: #D1FAE5; padding: 5px 8px;
     border-radius: 8px; text-align: center;
   }
-  .routine-item h3 { margin: 0 0 3px; font-size: 16px; color: #0F172A; font-family: var(--font-body); }
-  .routine-item p { margin: 0; font-size: 14px; color: #334155; }
+  .routine-item h3 { margin: 0 0 3px; font-size: 1rem; color: #0F172A; font-family: var(--font-body); }
+  .routine-item p { margin: 0; font-size: 0.88rem; color: #334155; }
+  .fs-group { display: inline-flex; align-items: center; gap: 4px; }
+  .fs-btn {
+    cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; font-family: var(--font-body);
+  }
+  .fs-btn.active { border-color: var(--gold); color: #0B1120; background: var(--gold); }
 
   /* Mode Infographic — Metric cards */
   .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 18px; }
@@ -352,6 +360,11 @@
       <button class="mode-btn" data-mode="art" onclick="setMode('art', this)">Bức Vẽ</button>
       <button class="mode-btn" data-mode="sketch" onclick="setMode('sketch', this)">Sketchnote</button>
     </div>
+    <div class="fs-group" role="group" aria-label="Điều chỉnh cỡ chữ cho người 40 đến 65 tuổi">
+      <button class="fs-btn" data-fs="14" onclick="setFontSize(14)">A-</button>
+      <button class="fs-btn active" data-fs="16" onclick="setFontSize(16)">Chuẩn</button>
+      <button class="fs-btn" data-fs="19" onclick="setFontSize(19)">A+</button>
+    </div>
   </div>
 </header>
 
@@ -359,24 +372,24 @@
   <!-- CHẾ ĐỘ 1: ĐIỆN ẢNH 4D -->
   <section id="view-cinema" class="mode-view">
     <div class="hero">
-      <span class="tag">Chế độ Điện Ảnh 4D · Thân · 20/12/2026 15:36 · DRHAODUONG</span>
+      <span class="tag">Chế độ Điện Ảnh 4D · Thân · 20/12/2026 16:00 · DRHAODUONG</span>
       <h1>Shuhari #1: Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng</h1>
-      <p class="lead">Phân tích trầm – chậm – sâu theo khung Bản chất → Ví dụ → Ứng dụng dành cho nam giới ngoài 35 tuổi. Tác giả: DRHAODUONG.</p>
+      <p class="lead">Học liệu tương tác 4D giúp bạn nhìn lại cỗ xe đời người, giữ gốc bonsai vững vàng giữa nhịp sống bận rộn.</p>
       
     </div>
 
     <div class="grid-3">
       <article class="info-card">
         <h2>1. Bản chất</h2>
-        <p>Với nỗi trăn trở &quot;Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng&quot;, bản chất không nằm ở việc cố gắng gồng thêm, mà là thiết lập lại nhịp bảo dưỡng định kỳ cho cỗ xe đời người trên trục Thân.</p>
+        <p>Cỗ xe đời người muốn đi xa bền bỉ cần ba đồng hồ sáng rõ: Thân vững, Tâm tĩnh và Trí thông.</p>
       </article>
       <article class="info-card">
         <h2>2. Ví dụ</h2>
-        <p>Giống như gốc bonsai qua nhiều mùa giông bão, sự bền bỉ đến từ những thói quen nhỏ lặp lại yên lặng mỗi ngày: ngủ đúng giờ, thở chậm và tách rõ giờ làm việc với giờ nghỉ ngơi.</p>
+        <p>Mỗi sáng thức dậy, trước khi mở mạng xã hội, hãy uống một ngụm nước ấm và tự chấm điểm ba trục từ 1 đến 10.</p>
       </article>
       <article class="info-card">
         <h2>3. Ứng dụng</h2>
-        <p>Chọn đúng một hành động nhỏ dưới 15 phút để thực hành đều đặn trong 14 ngày tới, kết hợp ghi chú nhanh vào công cụ Memos (8103) và theo dõi nhịp tại OpenHabitTracker (8106).</p>
+        <p>Chạm lật từng thẻ 3D bên dưới, bật bút vẽ để ghi chú trực tiếp hoặc bấm Đọc Giọng AI để nghe chậm trước giờ làm việc.</p>
       </article>
     </div>
 
@@ -387,14 +400,14 @@
           <div class="flip-inner">
             <div class="flip-front">
               <span class="pill-front">Lầm tưởng #1</span>
-              <h3>Càng mệt càng cố ép thêm</h3>
-              <p>Dùng thêm chất kích thích hoặc thức khuya hơn để bù nhịp khiến ngọn đèn nhanh cạn dầu.</p>
+              <h3>Chờ mệt rã mới chịu nghỉ</h3>
+              <p>Đợi ngọn đèn cạn dầu rồi mới tìm cách châm thêm khiến cơ thể phục hồi rất chậm.</p>
               <span class="tap-hint">Chạm để lật sang bản chất →</span>
             </div>
             <div class="flip-back">
               <span class="pill-back">Bản chất &amp; Ứng dụng #1</span>
-              <h3>Châm lại dầu đúng giờ</h3>
-              <p>Dừng nghỉ chủ động 15–30 phút trước khi kiệt sức giúp cỗ xe đời người hồi lại êm hơn.</p>
+              <h3>Bảo dưỡng định kỳ mỗi ngày</h3>
+              <p>Ngủ đủ giấc, thở chậm và đi bộ nhẹ giúp cỗ xe đời người vận hành êm ái dài lâu.</p>
               <span class="tap-hint">← Chạm để lật lại</span>
             </div>
           </div>
@@ -403,14 +416,14 @@
           <div class="flip-inner">
             <div class="flip-front">
               <span class="pill-front">Lầm tưởng #2</span>
-              <h3>Đợi thật rảnh mới bắt đầu</h3>
-              <p>Lịch bận luôn lấp đầy ngày, chờ rảnh thường khiến thói quen tốt bị trì hoãn nhiều tháng.</p>
+              <h3>Làm nhiều việc gấp mới hiệu quả</h3>
+              <p>Quay cuồng xử lý tin nhắn khiến cả ngày bận rộn nhưng phần cốt lõi vẫn đứng yên.</p>
               <span class="tap-hint">Chạm để lật sang bản chất →</span>
             </div>
             <div class="flip-back">
               <span class="pill-back">Bản chất &amp; Ứng dụng #2</span>
-              <h3>Một việc nhỏ mỗi sáng</h3>
-              <p>Gắn thói quen mới ngay sau ly nước ấm buổi sáng để dễ duy trì tự nhiên.</p>
+              <h3>Ưu tiên Ô 2 Kim Cương</h3>
+              <p>Dành 30 phút đầu ngày cho việc quan trọng nhưng chưa khẩn cấp: sức bền, gia đình, tri thức.</p>
               <span class="tap-hint">← Chạm để lật lại</span>
             </div>
           </div>
@@ -419,14 +432,14 @@
           <div class="flip-inner">
             <div class="flip-front">
               <span class="pill-front">Lầm tưởng #3</span>
-              <h3>Phải đổi toàn bộ mới có tác dụng</h3>
-              <p>Đặt mục tiêu quá nặng khiến cơ thể dễ bỏ cuộc sau vài ngày đầu.</p>
+              <h3>Càng lớn tuổi càng khó làm công nghệ</h3>
+              <p>Nghĩ rằng tự động hóa chỉ dành cho người trẻ rành mã lệnh phức tạp.</p>
               <span class="tap-hint">Chạm để lật sang bản chất →</span>
             </div>
             <div class="flip-back">
               <span class="pill-back">Bản chất &amp; Ứng dụng #3</span>
-              <h3>Tiến từng bước bền bỉ</h3>
-              <p>Giữ đều 14 ngày với mức vừa sức giúp gốc bonsai bám rễ chắc chắn lâu dài.</p>
+              <h3>Quy tắc 80–10–10 tinh gọn</h3>
+              <p>Bạn giữ 10% ý định và 10% duyệt cuối; phần việc lặp lại ở giữa để hệ thống hỗ trợ.</p>
               <span class="tap-hint">← Chạm để lật lại</span>
             </div>
           </div>
@@ -784,7 +797,7 @@
 </div>
 
 <script>
-const NARRATION_TEXT = "Shuhari #1: Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng. Bản chất: Với nỗi trăn trở \"Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng\", bản chất không nằm ở việc cố gắng gồng thêm, mà là thiết lập lại nhịp bảo dưỡng định kỳ cho cỗ xe đời người trên trục Thân. Ví dụ: Giống như gốc bonsai qua nhiều mùa giông bão, sự bền bỉ đến từ những thói quen nhỏ lặp lại yên lặng mỗi ngày: ngủ đúng giờ, thở chậm và tách rõ giờ làm việc với giờ nghỉ ngơi. Ứng dụng: Chọn đúng một hành động nhỏ dưới 15 phút để thực hành đều đặn trong 14 ngày tới, kết hợp ghi chú nhanh vào công cụ Memos (8103) và theo dõi nhịp tại OpenHabitTracker (8106). Châm lại dầu đúng giờ: Dừng nghỉ chủ động 15–30 phút trước khi kiệt sức giúp cỗ xe đời người hồi lại êm hơn. Một việc nhỏ mỗi sáng: Gắn thói quen mới ngay sau ly nước ấm buổi sáng để dễ duy trì tự nhiên. Tiến từng bước bền bỉ: Giữ đều 14 ngày với mức vừa sức giúp gốc bonsai bám rễ chắc chắn lâu dài.";
+const NARRATION_TEXT = "Shuhari #1: Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng. Bản chất: Cỗ xe đời người muốn đi xa bền bỉ cần ba đồng hồ sáng rõ: Thân vững, Tâm tĩnh và Trí thông. Ví dụ: Mỗi sáng thức dậy, trước khi mở mạng xã hội, hãy uống một ngụm nước ấm và tự chấm điểm ba trục từ 1 đến 10. Ứng dụng: Chạm lật từng thẻ 3D bên dưới, bật bút vẽ để ghi chú trực tiếp hoặc bấm Đọc Giọng AI để nghe chậm trước giờ làm việc. Bảo dưỡng định kỳ mỗi ngày: Ngủ đủ giấc, thở chậm và đi bộ nhẹ giúp cỗ xe đời người vận hành êm ái dài lâu. Ưu tiên Ô 2 Kim Cương: Dành 30 phút đầu ngày cho việc quan trọng nhưng chưa khẩn cấp: sức bền, gia đình, tri thức. Quy tắc 80–10–10 tinh gọn: Bạn giữ 10% ý định và 10% duyệt cuối; phần việc lặp lại ở giữa để hệ thống hỗ trợ.";
 
 const MODE_LABELS = {
   cinema: "Đang ở chế độ Điện Ảnh 4D — chạm từng thẻ 3D để lật từ lầm tưởng sang bản chất.",
@@ -793,6 +806,18 @@ const MODE_LABELS = {
   art: "Đang ở chế độ Bức Vẽ — tranh minh họa ẩn dụ Cỗ xe đời người và gốc bonsai dưới nắng bình minh.",
   sketch: "Đang ở chế độ Sketchnote — sổ tay viết tay Patrick Hand, bật Bút Vẽ để khoanh trực tiếp!"
 };
+
+function setFontSize(px) {
+  document.documentElement.style.setProperty('--fs', px + 'px');
+  try { localStorage.setItem('drh_4d_fs', String(px)); } catch (e) {}
+  document.querySelectorAll('.fs-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.fs) === Number(px)));
+}
+(function() {
+  try {
+    const saved = parseInt(localStorage.getItem('drh_4d_fs') || '16', 10);
+    if ([14, 16, 19].includes(saved)) setFontSize(saved);
+  } catch (e) {}
+})();
 
 function setMode(mode, btn) {
   document.body.className = 'mode-' + mode;
