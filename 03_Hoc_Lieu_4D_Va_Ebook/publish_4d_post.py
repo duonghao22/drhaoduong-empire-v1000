@@ -1034,11 +1034,11 @@ def publish_post(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="DRHAODUONG 4D HTML Lesson Publisher (No Overwrite)")
-    parser.add_argument("--title", default="Bản Đồ 60 Giây Soi Chiếu Thân – Tâm – Trí")
+    parser.add_argument("--title", default="Shuhari #1: Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng")
     parser.add_argument("--group", default="Thân")
     parser.add_argument(
         "--summary",
-        default="Học liệu tương tác 4D giúp bạn nhìn lại cỗ xe đời người, giữ gốc bonsai vững vàng giữa nhịp sống bận rộn.",
+        default="Học liệu tương tác 4D giúp nam giới 35+ hiểu rõ gốc rễ tỉnh giấc lúc 2–3 giờ sáng và thiết lập nhịp hạ nhiệt sâu trước 22h00. Tác giả: DRHAODUONG.",
     )
     parser.add_argument("--overwrite-slug", default=None, help="Nâng cấp tại chỗ thư mục posts/<slug> đã tồn tại")
     parser.add_argument("--hero-image", default=None, help="Ảnh minh họa nhúng vào đầu bài giảng 4D (object-fit: contain)")
@@ -1046,22 +1046,22 @@ def main() -> int:
 
     cards = [
         {
-            "front_title": "Chờ mệt rã mới chịu nghỉ",
-            "front_body": "Đợi ngọn đèn cạn dầu rồi mới tìm cách châm thêm khiến cơ thể phục hồi rất chậm.",
-            "back_title": "Bảo dưỡng định kỳ mỗi ngày",
-            "back_body": "Ngủ đủ giấc, thở chậm và đi bộ nhẹ giúp cỗ xe đời người vận hành êm ái dài lâu.",
+            "front_title": "Thức giấc là cầm điện thoại lướt",
+            "front_body": "Ánh sáng xanh và tin tức ban đêm kích hoạt não tỉnh táo trở lại rất nhanh.",
+            "back_title": "Giữ phòng tối, thở chậm 4-7-8",
+            "back_body": "Tránh ánh sáng xanh đánh thức não giữa đêm.",
         },
         {
-            "front_title": "Làm nhiều việc gấp mới hiệu quả",
-            "front_body": "Quay cuồng xử lý tin nhắn khiến cả ngày bận rộn nhưng phần cốt lõi vẫn đứng yên.",
-            "back_title": "Ưu tiên Ô 2 Kim Cương",
-            "back_body": "Dành 30 phút đầu ngày cho việc quan trọng nhưng chưa khẩn cấp: sức bền, gia đình, tri thức.",
+            "front_title": "Làm việc sát giờ ngủ cho kịp",
+            "front_body": "Não bộ vẫn giữ nhịp giao cảm cao khiến cơ thể khó bước vào giấc ngủ sâu.",
+            "back_title": "Dừng việc trước 22h00, ngâm chân ấm",
+            "back_body": "Giúp hệ thần kinh chuyển sang chế độ nghỉ sâu.",
         },
         {
-            "front_title": "Càng lớn tuổi càng khó làm công nghệ",
-            "front_body": "Nghĩ rằng tự động hóa chỉ dành cho người trẻ rành mã lệnh phức tạp.",
-            "back_title": "Quy tắc 80–10–10 tinh gọn",
-            "back_body": "Bạn giữ 10% ý định và 10% duyệt cuối; phần việc lặp lại ở giữa để hệ thống hỗ trợ.",
+            "front_title": "Cố ép mình phải ngủ ngay",
+            "front_body": "Nằm nhìn đồng hồ và sốt ruột càng làm nhịp tim tăng và đầu óc căng thẳng.",
+            "back_title": "Thả lỏng hai vai, đếm nhịp thở ra",
+            "back_body": "Càng gồng ép não càng tỉnh; thả lỏng thì giấc ngủ tự về.",
         },
     ]
 
@@ -1069,9 +1069,9 @@ def main() -> int:
         title=args.title,
         group=args.group,
         summary=args.summary,
-        essence="Cỗ xe đời người muốn đi xa bền bỉ cần ba đồng hồ sáng rõ: Thân vững, Tâm tĩnh và Trí thông.",
-        example="Mỗi sáng thức dậy, trước khi mở mạng xã hội, hãy uống một ngụm nước ấm và tự chấm điểm ba trục từ 1 đến 10.",
-        application="Chạm lật từng thẻ 3D bên dưới, bật bút vẽ để ghi chú trực tiếp hoặc bấm Đọc Giọng AI để nghe chậm trước giờ làm việc.",
+        essence="Tỉnh giấc lúc 2–3 giờ sáng thường do hệ thần kinh giao cảm chưa hạ nhiệt vì ánh sáng màn hình và lo toan trước giờ ngủ, khiến nhịp sinh học bị đứt quãng đúng lúc cơ thể đang bảo dưỡng sâu.",
+        example="Giống như cỗ xe chạy đường dài về đến bãi nhưng vẫn chưa tắt máy; đồng hồ nhiệt còn nóng nên quạt tản nhiệt cứ tự động quay suốt đêm.",
+        application="Ngắt màn hình trước 22h00, ngâm chân nước ấm 10–15 phút, thở chậm nhịp 4-7-8 (hít 4s, giữ 7s, thở 8s) và giữ ánh sáng phòng ngủ dịu tối.",
         cards=cards,
         overwrite_slug=args.overwrite_slug,
         hero_image_path=Path(args.hero_image) if args.hero_image else None,
