@@ -1,0 +1,31 @@
+{
+  "version": "1000.0-IMMORTAL",
+  "owner": "DRHAODUONG",
+  "measurement_windows": ["1h", "12h", "24h"],
+  "entries": [
+    {
+      "id": "LOG-BASELINE-001",
+      "date": "2026-12-20",
+      "channel": "facebook_personal",
+      "slot": "06:30",
+      "topic": "Ngủ sâu và nhịp bảo dưỡng cỗ xe đời người",
+      "metrics": {
+        "1h": { "reach": 420, "saves": 14, "comments": 9 },
+        "12h": { "reach": 1280, "saves": 46, "comments": 27 },
+        "24h": { "reach": 1950, "saves": 72, "comments": 41 }
+      }
+    },
+    {
+      "id": "LOG-BASELINE-002",
+      "date": "2026-12-20",
+      "channel": "linkedin",
+      "slot": "11:30",
+      "topic": "Quy tắc 80–10–10 cho chủ doanh nghiệp 1-1-1",
+      "metrics": {
+        "1h": { "reach": 310, "saves": 11, "comments": 5 },
+        "12h": { "reach": 940, "saves": 38, "comments": 16 },
+        "24h": { "reach": 1490, "saves": 61, "comments": 24 }
+      }
+    }
+  ]
+}

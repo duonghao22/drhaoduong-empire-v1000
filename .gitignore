@@ -24,6 +24,9 @@ __pycache__/
 *.m4a
 05_Telegram_Remote_OS/voice_inbox/
 07_Nhat_Ky_Tu_Nang_Cap/backups/
+03_Hoc_Lieu_4D_Va_Ebook/*.pdf
+03_Hoc_Lieu_4D_Va_Ebook/*.docx
+03_Hoc_Lieu_4D_Va_Ebook/*.epub
 02_Xuong_Video_3_Trong_1_0_Dong/output/*.mp4
 02_Xuong_Video_3_Trong_1_0_Dong/output/*.mp3
 02_Xuong_Video_3_Trong_1_0_Dong/output/*.wav

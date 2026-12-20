@@ -46,6 +46,7 @@ def build_4d_html(
     example: str,
     application: str,
     date_str: str,
+    hero_image_src: str = "",
 ) -> str:
     cards_html = []
     for i, c in enumerate(cards, 1):
@@ -103,6 +104,7 @@ def build_4d_html(
     --font-sketch: 'Patrick Hand', 'Be Vietnam Pro', cursive;
   }}
   * {{ box-sizing: border-box; }}
+  img {{ max-width: 100%; height: auto; object-fit: contain; }}
   html {{ scroll-behavior: smooth; }}
   body {{
     margin: 0;
@@ -441,6 +443,7 @@ def build_4d_html(
       <span class="tag">Chế độ Điện Ảnh 4D · {html.escape(nfc(group))} · {html.escape(date_str)} · DRHAODUONG</span>
       <h1>{html.escape(nfc(title))}</h1>
       <p class="lead">{html.escape(nfc(summary))}</p>
+      {f'<div style="margin-top:16px;text-align:center;"><img src="{html.escape(hero_image_src)}" alt="{html.escape(nfc(title))}" style="max-height:420px;border-radius:14px;border:1px solid var(--border);object-fit:contain;"></div>' if hero_image_src else ''}
     </div>
 
     <div class="grid-3">
@@ -951,6 +954,7 @@ def publish_post(
     application: str,
     cards: List[Dict],
     overwrite_slug: Optional[str] = None,
+    hero_image_path: Optional[Path] = None,
 ) -> Path:
     now = dt.datetime.now().astimezone()
     if overwrite_slug:
@@ -967,9 +971,17 @@ def publish_post(
         target_dir.mkdir(parents=True, exist_ok=True)
         date_str = now.strftime("%d/%m/%Y %H:%M")
 
+    hero_src = ""
+    if hero_image_path and Path(hero_image_path).exists():
+        import shutil
+        src_img = Path(hero_image_path)
+        dst_img = target_dir / f"hero{src_img.suffix.lower()}"
+        shutil.copy2(src_img, dst_img)
+        hero_src = f"./{dst_img.name}"
+
     html_path = target_dir / "index.html"
     html_path.write_text(
-        build_4d_html(title, group, summary, cards, essence, example, application, date_str),
+        build_4d_html(title, group, summary, cards, essence, example, application, date_str, hero_image_src=hero_src),
         encoding="utf-8",
     )
 
@@ -1004,6 +1016,7 @@ def main() -> int:
         default="Học liệu tương tác 4D giúp bạn nhìn lại cỗ xe đời người, giữ gốc bonsai vững vàng giữa nhịp sống bận rộn.",
     )
     parser.add_argument("--overwrite-slug", default=None, help="Nâng cấp tại chỗ thư mục posts/<slug> đã tồn tại")
+    parser.add_argument("--hero-image", default=None, help="Ảnh minh họa nhúng vào đầu bài giảng 4D (object-fit: contain)")
     args = parser.parse_args()
 
     cards = [
@@ -1036,6 +1049,7 @@ def main() -> int:
         application="Chạm lật từng thẻ 3D bên dưới, bật bút vẽ để ghi chú trực tiếp hoặc bấm Đọc Giọng AI để nghe chậm trước giờ làm việc.",
         cards=cards,
         overwrite_slug=args.overwrite_slug,
+        hero_image_path=Path(args.hero_image) if args.hero_image else None,
     )
     print(f"[OK] Đã xuất bài giảng HTML 4D (Unicode NFC, 5 chế độ thực thụ) -> {path}")
     return 0

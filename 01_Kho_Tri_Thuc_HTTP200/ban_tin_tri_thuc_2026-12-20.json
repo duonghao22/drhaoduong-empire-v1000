@@ -1,9 +1,19 @@
 {
-  "generated_at": "2026-12-20T11:17:16+07:00",
+  "generated_at": "2026-12-20T15:36:19+07:00",
   "owner": "DRHAODUONG",
-  "sources_total": 3,
-  "sources_http200": 3,
+  "sources_total": 4,
+  "sources_http200": 4,
+  "metric_insight_24h": "Kênh nổi bật 24h: facebook_personal (06:30) đạt 72 lượt lưu — ưu tiên nhân bản cấu trúc chủ đề 'Ngủ sâu và nhịp bảo dưỡng cỗ xe đời người'.",
   "results": [
+    {
+      "name": "PubMed E-utilities — Giấc ngủ & sinh lực nam 35+",
+      "domain": "Thân",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=men+sleep+vitality&retmode=json&retmax=3",
+      "status_code": 200,
+      "http_ok": true,
+      "highlights": [],
+      "error": "Expecting value: line 1 column 1 (char 0)"
+    },
     {
       "name": "OpenAlex — Nghiên cứu giấc ngủ & tuổi thọ",
       "domain": "Thân",

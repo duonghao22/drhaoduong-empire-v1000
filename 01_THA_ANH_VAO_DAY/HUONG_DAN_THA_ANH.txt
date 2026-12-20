@@ -1,0 +1,7 @@
+HƯỚNG DẪN SỬ DỤNG CỔNG THẢ ẢNH 24/7 — DRHAODUONG SHUHARI OS V1000
+
+1. Chạy tệp scripts\start_drop_zone.bat (hoặc lệnh python scripts\watchdog_drop_zone.py).
+2. Thả bất kỳ ảnh .png, .jpg, .jpeg hoặc .webp nào vào thư mục này (01_THA_ANH_VAO_DAY).
+3. Sau 3 giây, hệ thống tự động tạo:
+   - Bài giảng HTML 4D 5 chế độ không ghi đè trong posts/YYYY-MM-DD-HHMM/index.html (object-fit: contain).
+   - Kịch bản video dọc 9:16 + ngang 16:9 chuẩn giọng vi-VN-NamMinhNeural (rate=-6%, pitch=-2Hz).

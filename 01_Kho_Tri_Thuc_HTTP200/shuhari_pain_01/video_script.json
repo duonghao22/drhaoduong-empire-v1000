@@ -1,0 +1,25 @@
+{
+  "title": "Shuhari #1 — Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng",
+  "author": "DRHAODUONG",
+  "voice": "vi-VN-NamMinhNeural",
+  "rate": "-6%",
+  "pitch": "-2Hz",
+  "bgm_db": -18,
+  "scenes": [
+    {
+      "badge": "SHUHARI #1",
+      "headline": "Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng",
+      "subtitle": "Với nỗi trăn trở \"Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng\", bản chất không nằm ở việc cố gắng gồng thêm, mà là thiết lập lại nhịp bảo dưỡng định kỳ cho cỗ xe đời người trên trục Thân."
+    },
+    {
+      "badge": "VÍ DỤ ĐỜI THƯỜNG",
+      "headline": "Ngọn đèn cạn dầu",
+      "subtitle": "Giống như gốc bonsai qua nhiều mùa giông bão, sự bền bỉ đến từ những thói quen nhỏ lặp lại yên lặng mỗi ngày: ngủ đúng giờ, thở chậm và tách rõ giờ làm việc với giờ nghỉ ngơi."
+    },
+    {
+      "badge": "ỨNG DỤNG NGAY",
+      "headline": "Một bước nhỏ dưới 15 phút",
+      "subtitle": "Chọn đúng một hành động nhỏ dưới 15 phút để thực hành đều đặn trong 14 ngày tới, kết hợp ghi chú nhanh vào công cụ Memos (8103) và theo dõi nhịp tại OpenHabitTracker (8106)."
+    }
+  ]
+}

@@ -188,10 +188,10 @@ def generate_ambient_wav(duration_sec: float, out_path: Path, sample_rate: int =
     return out_path
 
 
-async def synthesize_tts_scene(text: str, voice: str, rate: str, out_mp3: Path) -> bool:
+async def synthesize_tts_scene(text: str, voice: str, rate: str, out_mp3: Path, pitch: str = "-2Hz") -> bool:
     try:
         import edge_tts
-        communicate = edge_tts.Communicate(nfc(text), voice=voice, rate=rate)
+        communicate = edge_tts.Communicate(nfc(text), voice=voice, rate=rate, pitch=pitch)
         await communicate.save(str(out_mp3))
         return out_mp3.exists() and out_mp3.stat().st_size > 1024
     except Exception as exc:
@@ -225,6 +225,7 @@ def build_video(
     audio_list_path: Path,
     bgm_wav: Path,
     out_mp4: Path,
+    bgm_db: int = -18,
 ) -> Path:
     concat_txt = OUT_DIR / f"temp_concat_{out_mp4.stem}.txt"
     lines = []
@@ -242,7 +243,7 @@ def build_video(
         "-f", "concat", "-safe", "0", "-i", str(audio_list_path),
         "-i", str(bgm_wav),
         "-filter_complex",
-        "[2:a]volume=-20dB[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+        f"[2:a]volume={bgm_db}dB[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]",
         "-map", "0:v:0", "-map", "[aout]",
         "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "24", "-preset", "veryfast", "-crf", "23",
         "-c:a", "aac", "-b:a", "128k",
@@ -333,14 +334,16 @@ async def run_factory(script_path: Path) -> None:
     data = json.loads(script_path.read_text(encoding="utf-8"))
     title = nfc(data.get("title", "Bài học DRHAODUONG"))
     voice = data.get("voice", "vi-VN-NamMinhNeural")
-    rate = data.get("rate", "-5%")
+    rate = data.get("rate", "-6%")
+    pitch = data.get("pitch", "-2Hz")
+    bgm_db = int(data.get("bgm_db", -18))
     scenes = data.get("scenes", [])
     if not scenes:
         raise ValueError("Kịch bản JSON không có danh sách scenes.")
 
     ffmpeg_bin = get_ffmpeg()
-    print(f"=== XƯỞNG VIDEO 3-TRONG-1 DRHAODUONG V1000 ===")
-    print(f"FFmpeg: {ffmpeg_bin} | Số cảnh: {len(scenes)} | Giọng: {voice} ({rate})")
+    print(f"=== XƯỞNG VIDEO 3-TRONG-1 DRHAODUONG SHUHARI V1000 ===")
+    print(f"FFmpeg: {ffmpeg_bin} | Số cảnh: {len(scenes)} | Giọng: {voice} ({rate}, {pitch}) | BGM: {bgm_db}dB")
 
     cards_v: List[Path] = []
     cards_h: List[Path] = []
@@ -357,7 +360,7 @@ async def run_factory(script_path: Path) -> None:
 
         mp3 = OUT_DIR / f"temp_voice_{i:02d}.mp3"
         spoken = f"{sc['headline']}. {sc['subtitle']}"
-        ok = await synthesize_tts_scene(spoken, voice, rate, mp3)
+        ok = await synthesize_tts_scene(spoken, voice, rate, mp3, pitch=pitch)
         if not ok:
             make_silence_mp3(ffmpeg_bin, 4.5, mp3)
         dur = max(3.5, probe_duration(ffmpeg_bin, mp3) + 0.4)
@@ -379,10 +382,10 @@ async def run_factory(script_path: Path) -> None:
     out_16x9 = OUT_DIR / "video_16x9_horizontal.mp4"
     grid_jpg = OUT_DIR / "grid_audit.jpg"
 
-    build_video(ffmpeg_bin, cards_v, durations, audio_list, bgm_wav, out_9x16)
+    build_video(ffmpeg_bin, cards_v, durations, audio_list, bgm_wav, out_9x16, bgm_db=bgm_db)
     print(f"[OK] Đã xuất 9:16: {out_9x16} ({out_9x16.stat().st_size:,} bytes)")
 
-    build_video(ffmpeg_bin, cards_h, durations, audio_list, bgm_wav, out_16x9)
+    build_video(ffmpeg_bin, cards_h, durations, audio_list, bgm_wav, out_16x9, bgm_db=bgm_db)
     print(f"[OK] Đã xuất 16:9: {out_16x9} ({out_16x9.stat().st_size:,} bytes)")
 
     build_grid_audit_7(ffmpeg_bin, out_9x16, durations, grid_jpg, fallback_cards=cards_v)

@@ -1,0 +1,118 @@
+{
+  "version": "1000.0-IMMORTAL",
+  "owner": "DRHAODUONG",
+  "description": "Tiến độ sản xuất Shuhari (Shu -> Ha -> Ri) cho 10 Nỗi Đau Nam 35+ (an toàn ngôn từ, chuẩn Unicode NFC).",
+  "pains": [
+    {
+      "id": 1,
+      "slug": "ngu-khong-sau-thuc-giac-3h",
+      "title": "Ngủ không sâu, hay tỉnh giấc lúc 2–3 giờ sáng",
+      "pillar": "Thân",
+      "search_query": "sleep fragmentation cortisol men middle age",
+      "shu_status": "done",
+      "ha_status": "done",
+      "ri_status": "done",
+      "published_post": "./posts/2026-12-20-1536/index.html",
+      "updated_at": "2026-12-20T15:36:05+07:00"
+    },
+    {
+      "id": 2,
+      "slug": "hut-hoi-can-pin-buoi-chieu",
+      "title": "Hụt hơi, tụt năng lượng rõ rệt sau 14 giờ chiều",
+      "pillar": "Thân",
+      "search_query": "afternoon fatigue circadian rhythm energy",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 3,
+      "slug": "dau-oc-qua-tai-quyet-dinh",
+      "title": "Đầu óc ồn ào, mệt mỏi vì phải quyết định liên tục",
+      "pillar": "Trí",
+      "search_query": "decision fatigue cognitive load executive",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 4,
+      "slug": "cang-thang-dai-ngay-kho-tha-long",
+      "title": "Vai gáy căng cứng, khó thả lỏng ngay cả lúc nghỉ",
+      "pillar": "Tâm",
+      "search_query": "chronic stress breathing recovery adults",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 5,
+      "slug": "ngoi-nhieu-beo-bung-nang-ne",
+      "title": "Ngồi làm việc nhiều, vòng bụng tăng và cơ thể nặng nề",
+      "pillar": "Thân",
+      "search_query": "sedentary behavior visceral fat walking men",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 6,
+      "slug": "phong-do-suy-giam-tuoi-trung-nien",
+      "title": "Cảm giác phong độ và sức bền chững lại sau tuổi 35",
+      "pillar": "Thân",
+      "search_query": "men vitality lifestyle resistance exercise aging",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 7,
+      "slug": "ban-ron-ca-ngay-thieu-thoi-gian-gia-dinh",
+      "title": "Bận rộn cả ngày nhưng thiếu thời gian chất lượng bên gia đình",
+      "pillar": "Tâm",
+      "search_query": "work life balance family wellbeing adults",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 8,
+      "slug": "ngai-cong-nghe-ai-so-lac-hau",
+      "title": "Ngại bắt đầu công nghệ mới vì sợ mất thời gian và phức tạp",
+      "pillar": "Trí",
+      "search_query": "digital literacy productivity automation workflow",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 9,
+      "slug": "phu-thuoc-suc-lao-dong-truc-tiep",
+      "title": "Thu nhập phụ thuộc hoàn toàn vào số giờ có mặt trực tiếp",
+      "pillar": "Kinh Doanh",
+      "search_query": "solopreneur digital asset business model",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    },
+    {
+      "id": 10,
+      "slug": "co-don-khi-ra-quyet-dinh-lon",
+      "title": "Cảm giác cô đơn, ít người chia sẻ thẳng khi đứng ở vai trò trụ cột",
+      "pillar": "Tâm",
+      "search_query": "midlife resilience purpose gratitude journaling",
+      "shu_status": "pending",
+      "ha_status": "pending",
+      "ri_status": "pending",
+      "published_post": ""
+    }
+  ]
+}

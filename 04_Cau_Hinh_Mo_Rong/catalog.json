@@ -1,14 +1,37 @@
 {
   "version": "1.0.0",
   "owner": "DRHAODUONG",
-  "updated_at": "2026-12-20T11:12:00+07:00",
+  "updated_at": "2026-12-20T15:35:00+07:00",
   "tiers": [
-    { "id": "T1", "label": "Tầng 1 — Quà Tặng Phễu (0đ)", "badge": "Miễn Phí" },
-    { "id": "T2", "label": "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)", "badge": "VIP" },
-    { "id": "T3", "label": "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)", "badge": "VIP" },
-    { "id": "T4", "label": "Tầng 4 — B2B & Cố Vấn VIP ($1,500–$5,000+)", "badge": "VIP" }
+    {
+      "id": "T1",
+      "label": "Tầng 1 — Quà Tặng Phễu (0đ)",
+      "badge": "Miễn Phí"
+    },
+    {
+      "id": "T2",
+      "label": "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)",
+      "badge": "VIP"
+    },
+    {
+      "id": "T3",
+      "label": "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)",
+      "badge": "VIP"
+    },
+    {
+      "id": "T4",
+      "label": "Tầng 4 — B2B & Cố Vấn VIP ($1,500–$5,000+)",
+      "badge": "VIP"
+    }
   ],
-  "groups": ["Thân", "Tâm", "Trí", "Video", "Kinh Doanh", "Hệ Thống"],
+  "groups": [
+    "Thân",
+    "Tâm",
+    "Trí",
+    "Video",
+    "Kinh Doanh",
+    "Hệ Thống"
+  ],
   "assets": [
     {
       "id": "t1-ban-do-4d-60s",
@@ -188,6 +211,66 @@
       "example": "Chủ doanh nghiệp có thể giao việc qua Telegram ngay cả khi máy ở nhà đang tắt, rồi nghiệm thu đường dẫn web công khai vào sáng hôm sau.",
       "application": "Kết hợp lịch tự hành 05:00/06:00, tự tiến hóa nguồn HTTP 200 và tự đồng bộ auto_publish_github.ps1 để vận hành êm ái dài lâu.",
       "command": "powershell -ExecutionPolicy Bypass -File .\\auto_publish_github.ps1",
+      "url": ""
+    },
+    {
+      "id": "t1-ban-do-10-noi-dau-shuhari",
+      "title": "Bản Đồ 10 Nỗi Đau & Cẩm Nang Shuhari 1 Trang",
+      "group": "Thân",
+      "tier": "T1",
+      "tier_label": "Tầng 1 — Quà Tặng Phễu (0đ)",
+      "price": "0đ",
+      "badge": "Miễn Phí",
+      "summary": "Tổng hợp 10 nỗi trăn trở phổ biến của nam giới ngoài 35 tuổi theo khung Shu – Ha – Ri và nguồn kiểm chứng HTTP 200.",
+      "essence": "Gọi đúng tên điểm hao năng lượng là bước đầu tiên để bảo dưỡng lại cỗ xe đời người.",
+      "example": "Từ việc tỉnh giấc lúc 2–3 giờ sáng đến cảm giác cô đơn khi gánh vai trò trụ cột.",
+      "application": "Chạy kịch bản shuhari_10_pains_engine.py --pain 1 để xuất trọn bộ 5 thành phẩm đồng bộ.",
+      "command": "python scripts/shuhari_10_pains_engine.py --pain 1",
+      "url": ""
+    },
+    {
+      "id": "t2-goi-ebook-shuhari-kdp-gumroad",
+      "title": "Bộ Ebook Shuhari 7 Chương (HTML / DOCX / PDF / EPUB + Bìa)",
+      "group": "Kinh Doanh",
+      "tier": "T2",
+      "tier_label": "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)",
+      "price": "$27",
+      "badge": "VIP",
+      "summary": "Đóng gói trọn bộ thương phẩm sách điện tử thuần Việt NFC kèm bìa 3 màu 1600x2560px và bộ từ khóa SEO KDP.",
+      "essence": "Một lần biên tập chuẩn chỉnh để phát hành đồng thời trên Amazon KDP, Gumroad và Skool.",
+      "example": "Tự động xuất đủ 6 tệp gồm HTML, DOCX, PDF khổ 6x9 inch, EPUB3, ảnh bìa và mô tả SEO.",
+      "application": "Chạy build_kdp_ebook.py và kiểm duyệt qua drh_guard.py trước khi đăng bán.",
+      "command": "python 03_Hoc_Lieu_4D_Va_Ebook/build_kdp_ebook.py",
+      "url": "./03_Hoc_Lieu_4D_Va_Ebook/EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.html"
+    },
+    {
+      "id": "t3-cong-tha-anh-watchdog-247",
+      "title": "Cổng Thả Ảnh 24/7 (Watchdog → Web 4D + Video)",
+      "group": "Video",
+      "tier": "T3",
+      "tier_label": "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)",
+      "price": "$127",
+      "badge": "VIP",
+      "summary": "Thả một tấm ảnh vào 01_THA_ANH_VAO_DAY, sau 3 giây tự tạo bài giảng HTML 4D và kịch bản video giọng nam trầm.",
+      "essence": "Biến ý tưởng thoáng qua thành tài sản số lưu trữ dài lâu chỉ bằng một thao tác kéo thả.",
+      "example": "Hỗ trợ ảnh PNG/JPG/WEBP, tự nhúng hiển thị object-fit: contain sắc nét trên mọi màn hình.",
+      "application": "Mở scripts/start_drop_zone.bat để hệ thống túc trực 24/7 trên máy tính.",
+      "command": "python scripts/watchdog_drop_zone.py",
+      "url": ""
+    },
+    {
+      "id": "t3-tu-dang-da-kenh-gio-vang",
+      "title": "Tự Đăng Đa Kênh Khung Giờ Vàng (CDP 9222–9226)",
+      "group": "Hệ Thống",
+      "tier": "T3",
+      "tier_label": "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)",
+      "price": "$167",
+      "badge": "VIP",
+      "summary": "Điều phối lịch đăng 06:30 / 11:30 / 19:30 / 21:00 kèm độ trễ ngẫu nhiên 15–45 giây và chốt duyệt HITL.",
+      "essence": "Đúng nhịp xuất hiện, sạch đường dẫn thân bài và luôn giữ sự kiểm soát cuối cùng ở người chủ.",
+      "example": "Kiểm tra nhanh trạng thái sẵn sàng của 5 cổng Chrome độc lập trước khi phát hành.",
+      "application": "Chạy auto_publisher_omnichannel.py --status để xem lịch giờ vàng.",
+      "command": "python scripts/auto_publisher_omnichannel.py --status",
       "url": ""
     }
   ]
