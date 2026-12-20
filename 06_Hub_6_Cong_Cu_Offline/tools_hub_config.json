@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "owner": "DRHAODUONG",
+  "mode": "CPU-only offline 0 đồng",
+  "tools": [
+    {
+      "port": 8101,
+      "id": "stirling-pdf",
+      "name": "Stirling-PDF",
+      "url": "http://127.0.0.1:8101",
+      "description": "Gộp/nén PDF, che đen số điện thoại (True Redaction), gắn mã QR Zalo và đóng dấu watermark DRHAODUONG."
+    },
+    {
+      "port": 8102,
+      "id": "actual-budget",
+      "name": "Actual Budget",
+      "url": "http://127.0.0.1:8102",
+      "description": "Quản trị tài chính cá nhân và doanh nghiệp theo mô hình 5 hũ, hỗ trợ xuất báo cáo JSON cục bộ."
+    },
+    {
+      "port": 8103,
+      "id": "memos",
+      "name": "Memos",
+      "url": "http://127.0.0.1:8103",
+      "description": "Nhật ký biết ơn hằng ngày, ghi nhanh ý tưởng và lịch nhiệt 91 ngày giữ nhịp bền bỉ."
+    },
+    {
+      "port": 8104,
+      "id": "excalidraw-studio",
+      "name": "Excalidraw Studio",
+      "url": "http://127.0.0.1:8104",
+      "description": "Vẽ sơ đồ tư duy, mô hình Thân – Tâm – Trí và xuất ảnh PNG sắc nét ký tên DRHAODUONG."
+    },
+    {
+      "port": 8105,
+      "id": "losslesscut",
+      "name": "LosslessCut",
+      "url": "http://127.0.0.1:8105",
+      "description": "Cắt ghép video siêu tốc không nén lại, giữ nguyên chất lượng hình ảnh gốc."
+    },
+    {
+      "port": 8106,
+      "id": "openhabittracker",
+      "name": "OpenHabitTracker",
+      "url": "http://127.0.0.1:8106",
+      "description": "Theo dõi thói quen trục Thân – Tâm – Trí mỗi ngày kèm bộ đếm Pomodoro 50/10."
+    }
+  ]
+}

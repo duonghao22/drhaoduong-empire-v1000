@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "owner": "DRHAODUONG",
+  "default_rules": {
+    "clean_body_no_links": true,
+    "first_comment_links": true,
+    "human_in_the_loop_required": true
+  },
+  "channels": [
+    {
+      "id": "facebook",
+      "name": "Facebook Cá nhân & Trang",
+      "chrome_port": 9222,
+      "first_comment_links": true,
+      "format": "Bài sâu 400–800 chữ + ảnh thẻ PNG",
+      "golden_hours": ["07:00", "11:45", "20:00"]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube & Shorts",
+      "chrome_port": 9223,
+      "first_comment_links": true,
+      "format": "Phim ngang 16:9 & Shorts 9:16",
+      "golden_hours": ["18:30", "20:30"]
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "chrome_port": 9224,
+      "first_comment_links": true,
+      "format": "Video dọc 9:16 chuẩn Safe Zone",
+      "golden_hours": ["12:00", "19:30", "21:30"]
+    },
+    {
+      "id": "gumroad_kdp",
+      "name": "Gumroad / Amazon KDP",
+      "chrome_port": 9225,
+      "first_comment_links": false,
+      "format": "Ebook PDF & HTML 4D song lập đơn ngữ",
+      "golden_hours": ["09:00"]
+    },
+    {
+      "id": "github_pages",
+      "name": "GitHub Pages Toàn cầu",
+      "chrome_port": 9226,
+      "first_comment_links": false,
+      "format": "Siêu thị Tài sản Số & Kho posts/ HTML 4D",
+      "golden_hours": ["06:00"]
+    }
+  ]
+}

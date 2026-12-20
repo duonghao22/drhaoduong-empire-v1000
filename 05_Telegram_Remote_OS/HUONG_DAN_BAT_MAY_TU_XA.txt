@@ -1,0 +1,20 @@
+HƯỚNG DẪN BẬT MÁY TÍNH TỪ XA BẰNG ĐIỆN THOẠI (REMOTE SLEEP-TO-WORK OS)
+Bản quyền: DRHAODUONG EMPIRE V1000
+
+Bạn hoàn toàn có thể bật máy tính ở nhà từ bất cứ đâu trên thế giới chỉ với 2 bước một lần duy nhất:
+
+BƯỚC 1 — Lắp 1 Ổ cắm thông minh Wi-Fi (Smart Plug)
+- Cắm dây nguồn máy tính vào ổ cắm thông minh Wi-Fi (hỗ trợ điều khiển qua app điện thoại bằng 4G/Wi-Fi).
+- Đặt lịch bật/tắt hoặc bấm trực tiếp nút Bật/Tắt trên điện thoại khi bạn cần đánh thức máy.
+
+BƯỚC 2 — Bật tính năng tự khởi động khi có điện trong BIOS
+- Khởi động lại máy tính và nhấn phím vào BIOS (thường là Del, F2 hoặc F10 tùy mainboard).
+- Tìm mục "Power Management" hoặc "APM Configuration" -> "Restore on AC Power Loss".
+- Chuyển từ "Power Off" sang "Power On" -> Lưu lại (F10) và khởi động vào Windows.
+
+QUY TRÌNH SỬ DỤNG HẰNG NGÀY
+1. Gửi lệnh qua Telegram (/giaoviec <nội dung> hoặc tin nhắn thoại) lúc máy đang tắt.
+2. Khi bạn cần máy chạy, bấm bật ổ cắm Wi-Fi trên điện thoại.
+3. Máy tính tự khởi động -> startup_reporter.py tự chạy ngầm trong Startup -> gửi tin báo danh về Telegram:
+   "Máy tính DRHAODUONG V1000 đã thức dậy, đang xử lý hàng đợi..."
+4. Khi xong việc, gửi lệnh /ngu (chế độ Sleep) hoặc /tatmay (tắt an toàn sau 15 giây) rồi tắt ổ cắm.

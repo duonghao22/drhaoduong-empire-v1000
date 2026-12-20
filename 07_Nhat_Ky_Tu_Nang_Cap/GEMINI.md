@@ -1,0 +1,39 @@
+# HIẾN PHÁP BẢN SẮC & KỶ LUẬT VẬN HÀNH — DRHAODUONG EMPIRE V1000
+
+## 1. Tác giả & Bản quyền Duy nhất
+- Tác giả, chữ ký và thương hiệu duy nhất: **DRHAODUONG**.
+- Tuyệt đối không chèn tên riêng, cộng đồng hay bên thứ ba nào khác vào ấn phẩm, mã nguồn công khai, giao diện hay siêu dữ liệu xuất bản.
+
+## 2. Triết lý & Giọng văn Chuẩn
+- **Âm sắc:** Trầm – Chậm – Sâu, đĩnh đạc, từng trải.
+- **Xưng hô:** *"mình – bạn"*.
+- **Hình tượng ẩn dụ đặc trưng:** *"cỗ xe đời người"*, *"ngọn đèn cạn dầu"*, *"gốc bonsai qua giông bão"*.
+- **Trục tư duy:** **Thân – Tâm – Trí**.
+- **Cấu trúc truyền đạt:** **Bản chất → Ví dụ → Ứng dụng**.
+
+## 3. Chốt chặn An toàn, Y đức & Mạng xã hội
+- Danh sách từ cấm tuyệt đối nằm tại `04_Cau_Hinh_Mo_Rong/forbidden_words.json` (kiểm duyệt tự động qua `07_Nhat_Ky_Tu_Nang_Cap/drh_guard.py`).
+- Mọi bài viết mạng xã hội phải giữ **thân bài sạch đường dẫn (link)**; toàn bộ liên kết chuyển xuống phần **Bình luận đầu tiên (First Comment)**.
+- Mọi chuỗi tiếng Việt bắt buộc chuẩn hóa **Unicode NFC** (`unicodedata.normalize('NFC', text)`), không dùng dấu tổ hợp rời.
+- Thành phẩm HTML, PDF, DOCX, ảnh bìa không được sót ký tự Markdown thô.
+- Xuất bản đơn ngữ thuần khiết: bản tiếng Việt chuẩn chính tả Việt Nam; bản tiếng Anh chuẩn Mỹ tách tệp riêng biệt.
+
+## 4. Quy tắc 80–10–10 & Tối ưu Chi phí Model
+- **10% đầu:** Chủ doanh nghiệp nói *"tiếng người"* (ý định mộc mạc) → hệ thống tự chuyển hóa sang *Siêu Câu Lệnh kỹ thuật*.
+- **80% giữa:** Hệ thống tự động thực thi và chọn đúng phân tầng Model:
+  - Tác vụ nhẹ (phân loại, tóm tắt, đặt lịch): `Flash` / `Hydrogen`.
+  - Tác vụ nặng (kiến trúc, phân tích sâu, tổng hợp): `Pro` / `Carbon`.
+- **10% cuối:** Giữ **chốt chặn kiểm duyệt của con người (Human-in-the-Loop)** chờ xác nhận cuối cùng trước khi phát hành công khai.
+
+## 5. Kỷ luật 0 đồng Vĩnh viễn
+- Ưu tiên tuyệt đối công cụ cục bộ miễn phí: `Python`, `edge-tts`, `Pillow`, `FFmpeg`, `HTML/CSS/JS thuần`, `GitHub Pages`, `Windows Task Scheduler`.
+- Không tự ý gọi API trả phí. Cấu hình dự phòng đa mô hình lưu tại `04_Cau_Hinh_Mo_Rong/api_bridge.json` chỉ tham chiếu tên biến môi trường, tuyệt đối không lưu khóa thật vào kho Git công khai.
+
+## 6. Bảo toàn Dữ liệu
+- Kho bài giảng 4D lưu theo cấu trúc `posts/YYYY-MM-DD-HHMM/index.html`, tuyệt đối không ghi đè bài cũ.
+- Trước mỗi nâng cấp, `self_evolver.py` tự sao lưu `04_Cau_Hinh_Mo_Rong/*.json` vào `07_Nhat_Ky_Tu_Nang_Cap/backups/YYYY-MM-DD/`.
+
+## 7. Nhật ký Tự Tiến Hóa (Self-Evolution Log)
+- **2026-12-20:** Khởi tạo Hiến pháp V1000 tại `C:\DRHAODUONG_SUPREME\DRHAODUONG_EMPIRE_V1000`. Kích hoạt đủ 8 phân hệ cốt lõi.
+
+- **2026-12-20 (11:17):** Tự tiến hóa hoàn tất — 3/3 nguồn đạt HTTP 200, sao lưu 6 cấu hình, dọn 0 tệp tạm.

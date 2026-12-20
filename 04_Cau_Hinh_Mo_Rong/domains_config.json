@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "owner": "DRHAODUONG",
+  "domains": [
+    {
+      "id": "than",
+      "name": "Thân",
+      "subtitle": "Dưỡng lực bền bỉ cho cỗ xe đời người",
+      "color": "#10B981"
+    },
+    {
+      "id": "tam",
+      "name": "Tâm",
+      "subtitle": "Giữ gốc an tĩnh giữa giông bão cuộc đời",
+      "color": "#D4AF37"
+    },
+    {
+      "id": "tri",
+      "name": "Trí",
+      "subtitle": "Sáng suốt, hệ thống hóa tư duy và quyết định",
+      "color": "#38BDF8"
+    },
+    {
+      "id": "video",
+      "name": "Video",
+      "subtitle": "Xưởng sản xuất 3-trong-1 và cắt highlight 0 đồng",
+      "color": "#F59E0B"
+    },
+    {
+      "id": "kinh_doanh",
+      "name": "Kinh Doanh",
+      "subtitle": "Thang giá trị 4 tầng và tài sản số sinh lời bền vững",
+      "color": "#A78BFA"
+    },
+    {
+      "id": "he_thong",
+      "name": "Hệ Thống",
+      "subtitle": "Tự động hóa 0 đồng, kiểm duyệt và điều khiển từ xa",
+      "color": "#F472B6"
+    }
+  ]
+}

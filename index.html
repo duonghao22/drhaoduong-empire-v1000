@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DRHAODUONG — Siêu Hệ Điều Hành &amp; Siêu Thị Tài Sản Số V1000</title>
+<meta name="description" content="Bảng điều khiển AI độc lập và Siêu thị Tài sản Số 4 tầng của DRHAODUONG. Vận hành tinh gọn, miễn phí dài lâu, trục Thân – Tâm – Trí.">
+<style>
+  :root {
+    --bg: #0B1120;
+    --surface: #151C2C;
+    --surface-2: #1B2438;
+    --border: #26324B;
+    --gold: #D4AF37;
+    --gold-soft: rgba(212, 175, 55, 0.14);
+    --emerald: #10B981;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --danger: #EF4444;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --fs: 16px;
+  }
+  html { font-size: var(--fs); }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 18% 0%, #162038 0%, var(--bg) 52%);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .app { display: grid; grid-template-columns: 320px 1fr; min-height: 100vh; }
+
+  /* Sidebar: Bảng điều khiển AI độc lập */
+  .sidebar {
+    background: rgba(11, 17, 32, 0.96);
+    border-right: 1px solid var(--border);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand-box { border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .brand-name { font-family: Georgia, 'Times New Roman', serif; color: var(--gold); font-size: 1.35rem; font-weight: 700; letter-spacing: .6px; }
+  .brand-sub { color: var(--muted); font-size: .8rem; margin-top: 2px; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+  .panel-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .8px; color: var(--gold); font-weight: 700; margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center; }
+
+  .session-list { display: flex; flex-direction: column; gap: 6px; max-height: 145px; overflow-y: auto; }
+  .session-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding: 7px 10px; border-radius: 9px; border: 1px solid transparent; background: rgba(255,255,255,0.03);
+    font-size: .84rem; cursor: pointer;
+  }
+  .session-item.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+  .session-del { background: none; border: none; color: var(--muted); cursor: pointer; padding: 0 4px; font-size: .9rem; }
+  .session-del:hover { color: var(--danger); }
+
+  select, input[type="text"], textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 10px; font-size: .88rem; font-family: inherit;
+  }
+  select:focus, input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+
+  .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: .86rem; }
+  .switch { position: relative; width: 40px; height: 22px; display: inline-block; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: #2D3A54; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .slider:before { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #E2E8F0; border-radius: 50%; transition: .2s; }
+  .switch input:checked + .slider { background: var(--emerald); }
+  .switch input:checked + .slider:before { transform: translateX(18px); }
+
+  .failover-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .pill-mini { font-size: .72rem; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--bg); }
+  .pill-mini.primary { color: var(--emerald); border-color: rgba(16,185,129,0.5); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    padding: 8px 14px; border-radius: 10px; font-size: .86rem; font-weight: 600; cursor: pointer;
+    text-decoration: none; transition: .18s;
+  }
+  .btn:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-gold { background: linear-gradient(135deg, #D4AF37, #B89124); color: #0B1120; border: none; font-weight: 700; }
+  .btn-gold:hover { filter: brightness(1.08); color: #0B1120; }
+  .btn-emerald { background: var(--emerald-soft); border-color: rgba(16,185,129,0.55); color: var(--emerald); }
+  .btn-sm { padding: 5px 10px; font-size: .78rem; border-radius: 8px; }
+
+  /* Main content */
+  .main { padding: 24px 30px 70px; max-width: 1320px; width: 100%; margin: 0 auto; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .hero-title { font-family: Georgia, 'Times New Roman', serif; margin: 0; font-size: 1.75rem; color: var(--gold); }
+  .hero-sub { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+  .font-controls { display: flex; align-items: center; gap: 6px; }
+  .font-controls button { min-width: 44px; }
+  .font-controls button.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+
+  /* Section nav */
+  .nav-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .tab-btn { padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; font-weight: 600; font-size: .88rem; }
+  .tab-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+  /* Filter bar */
+  .filters {
+    display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 18px;
+  }
+  .tier-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+  }
+  .chip.active { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+
+  /* Asset Grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    transition: transform .18s, border-color .18s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: rgba(212,175,55,0.55); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: .74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .badge-free { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16,185,129,0.4); }
+  .badge-vip { background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(212,175,55,0.45); }
+  .group-tag { font-size: .74rem; color: var(--muted); }
+  .card h3 { margin: 4px 0 0; font-family: Georgia, 'Times New Roman', serif; font-size: 1.12rem; color: #F8FAFC; }
+  .card-tier { font-size: .78rem; color: var(--gold); margin-top: 2px; }
+  .card p { margin: 6px 0 0; color: #CBD5E1; font-size: .9rem; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+  /* Two-column utility blocks */
+  .section-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+  .section-box h2 { margin: 0 0 12px; font-family: Georgia, 'Times New Roman', serif; color: var(--gold); font-size: 1.25rem; }
+  .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .tool-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .tool-port { color: var(--emerald); font-weight: 700; font-size: .8rem; }
+  .audit-img { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; display: block; }
+  .hidden { display: none !important; }
+
+  /* Modal */
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.78); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .modal { background: var(--surface); border: 1px solid var(--gold); border-radius: 18px; max-width: 680px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; }
+  .modal h3 { margin: 0 0 6px; font-family: Georgia, 'Times New Roman', serif; color: var(--gold); font-size: 1.35rem; }
+  .detail-block { background: var(--bg); border-left: 3px solid var(--emerald); padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
+  .detail-block strong { color: var(--emerald); display: block; margin-bottom: 4px; font-size: .86rem; }
+  .cmd-box { background: #070B14; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: Consolas, monospace; font-size: .84rem; color: #FDE68A; white-space: pre-wrap; word-break: break-word; }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 120;
+    background: #064E3B; border: 1px solid var(--emerald); color: #ECFDF5;
+    padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: .88rem;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-full { grid-column: 1 / -1; }
+  footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: .82rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+
+  @media (max-width: 960px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+    .filters { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .main { padding: 18px 16px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- SIDEBAR: Bảng điều khiển AI độc lập -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-name">DRHAODUONG</div>
+      <div class="brand-sub">Sovereign Empire OS · V1000 · 0 đồng</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Phiên làm việc</span>
+        <button class="btn btn-sm" onclick="createSession()">+ Mới</button>
+      </div>
+      <div class="session-list" id="sessionList"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Chọn Model tối ưu chi phí</span></div>
+      <select id="modelSelect" onchange="savePreferences()">
+        <option value="flash">Flash / Hydrogen (Nhẹ · Tiết kiệm 0đ)</option>
+        <option value="pro">Pro / Carbon (Chuyên sâu · Kiến trúc)</option>
+      </select>
+      <div class="failover-pills" title="Chuỗi dự phòng api_bridge.json">
+        <span class="pill-mini primary">Gemini</span>
+        <span class="pill-mini">DeepSeek</span>
+        <span class="pill-mini">Claude</span>
+        <span class="pill-mini">OpenAI</span>
+        <span class="pill-mini">Groq</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Mô-đun mở rộng</span></div>
+      <label class="toggle-row">
+        <span>Skills (Kỷ luật ngôn từ)</span>
+        <span class="switch"><input type="checkbox" id="tglSkills" checked onchange="savePreferences()"><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <span>MCP (Kho tri thức HTTP 200)</span>
+        <span class="switch"><input type="checkbox" id="tglMcp" checked onchange="savePreferences()"><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <span>Plugins (Video &amp; HTML 4D)</span>
+        <span class="switch"><input type="checkbox" id="tglPlugins" checked onchange="savePreferences()"><span class="slider"></span></span>
+      </label>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>Tiếng người → Siêu Câu Lệnh (80–10–10)</span></div>
+      <textarea id="humanIntent" rows="3" placeholder="Ví dụ: Viết bài nhắc anh em giữ giấc ngủ sâu tuổi 45..."></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <button class="btn btn-gold btn-sm" style="flex:1" onclick="translateIntent()">Chuyển hóa &amp; Duyệt</button>
+      </div>
+      <div id="hitlBox" class="hidden" style="margin-top:10px;">
+        <div class="cmd-box" id="superPromptOut"></div>
+        <button class="btn btn-emerald btn-sm" style="width:100%;margin-top:8px;" onclick="approveAndCopyPrompt()">Xác nhận HITL &amp; Sao chép</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 class="hero-title">Siêu Thị Tài Sản Số &amp; Trung Tâm Điều Hành V1000</h1>
+        <p class="hero-sub">Trục tư duy Thân – Tâm – Trí · Cấu trúc Bản chất → Ví dụ → Ứng dụng · Một chạm dùng ngay</p>
+      </div>
+      <div class="font-controls" aria-label="Điều chỉnh cỡ chữ">
+        <span style="font-size:.82rem;color:var(--muted);margin-right:4px;">Cỡ chữ:</span>
+        <button class="btn btn-sm" id="fsSmall" onclick="setFontSize(14, this)">A-</button>
+        <button class="btn btn-sm active" id="fsNormal" onclick="setFontSize(16, this)">Chuẩn</button>
+        <button class="btn btn-sm" id="fsLarge" onclick="setFontSize(19, this)">A+</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="showTab('store', this)">Siêu Thị 4 Tầng</button>
+      <button class="tab-btn" onclick="showTab('posts', this)">Kho Bài Giảng 4D</button>
+      <button class="tab-btn" onclick="showTab('video', this)">Xưởng Video 3-Trong-1</button>
+      <button class="tab-btn" onclick="showTab('tools', this)">6 Công Cụ &amp; 5 Cổng Chrome</button>
+      <button class="tab-btn" onclick="showTab('remote', this)">Telegram &amp; Kiểm Duyệt</button>
+      <button class="tab-btn" onclick="showTab('add', this)">+ Thêm Tài Sản Mới</button>
+    </div>
+
+    <!-- TAB 1: Siêu thị tài sản số -->
+    <section id="tab-store">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="Tìm tiếng Việt có dấu hoặc không dấu (ví dụ: co xe, video, 4d)..." oninput="renderCatalog()">
+        <select id="groupFilter" onchange="renderCatalog()">
+          <option value="ALL">Tất cả nhóm (Thân / Tâm / Trí / Video / Kinh Doanh / Hệ Thống)</option>
+        </select>
+        <select id="tierFilter" onchange="renderCatalog()">
+          <option value="ALL">Tất cả tầng giá trị (Tầng 1 → Tầng 4)</option>
+        </select>
+      </div>
+      <div class="tier-chips" id="tierChips"></div>
+      <div id="catalogStatus" style="color:var(--muted);font-size:.84rem;margin-bottom:12px;"></div>
+      <div class="grid" id="assetGrid"></div>
+    </section>
+
+    <!-- TAB 2: Kho bài giảng HTML 4D không ghi đè -->
+    <section id="tab-posts" class="hidden">
+      <div class="section-box">
+        <h2>Kho Học Liệu HTML 4D (Không Ghi Đè Bài Cũ)</h2>
+        <p style="color:var(--muted);margin-top:0;">Mỗi bài mới tự động lưu vào thư mục riêng <code>posts/YYYY-MM-DD-HHMM/index.html</code> kèm 5 chế độ hiển thị, bút vẽ trực tiếp, thẻ lật 3D và giọng đọc tiếng Việt.</p>
+        <div class="grid" id="postsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Xưởng Video 3-trong-1 & Auto-Clipper -->
+    <section id="tab-video" class="hidden">
+      <div class="section-box">
+        <h2>Xưởng Video MP4 3-Trong-1 &amp; Lưới Kiểm Định 7 Khung Hình</h2>
+        <p style="color:var(--muted);margin-top:0;">Một tệp kịch bản JSON xuất đồng thời phim dọc 9:16 (1080×1920), phim ngang 16:9 (1920×1080), nhạc nền 432Hz/528Hz âm lượng -20dB và lưới kiểm định <code>grid_audit.jpg</code>.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <button class="btn btn-gold btn-sm" onclick="copyText('python 02_Xuong_Video_3_Trong_1_0_Dong/cinema_v1000_factory.py --script 02_Xuong_Video_3_Trong_1_0_Dong/sample_script.json', 'Đã sao chép lệnh chạy Xưởng Video 3-trong-1')">Sao chép lệnh Render 3-trong-1</button>
+          <button class="btn btn-emerald btn-sm" onclick="copyText('python 02_Xuong_Video_3_Trong_1_0_Dong/auto_clipper.py --url &quot;DAN_LINK_YOUTUBE&quot; --max-clips 3', 'Đã sao chép lệnh Auto-Clipper')">Sao chép lệnh Auto-Clipper</button>
+        </div>
+        <img class="audit-img" src="./02_Xuong_Video_3_Trong_1_0_Dong/output/grid_audit.jpg" alt="Lưới kiểm định 7 khung hình Safe Zone 9:16 của DRHAODUONG" onerror="this.style.display='none';document.getElementById('auditFallback').classList.remove('hidden');">
+        <p id="auditFallback" class="hidden" style="color:var(--muted);">Ảnh lưới kiểm định sẽ hiển thị sau khi xưởng xuất tệp <code>02_Xuong_Video_3_Trong_1_0_Dong/output/grid_audit.jpg</code>.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: 6 công cụ offline & 5 cổng Chrome CDP -->
+    <section id="tab-tools" class="hidden">
+      <div class="section-box">
+        <h2>6 Công Cụ Cục Bộ CPU-Only (127.0.0.1:8101–8106)</h2>
+        <div class="tools-grid" id="offlineToolsGrid"></div>
+      </div>
+      <div class="section-box">
+        <h2>5 Cổng Chrome Độc Lập Giữ Đăng Nhập (CDP 9222–9226)</h2>
+        <p style="color:var(--muted);margin-top:0;">Chạy phím tắt số 2 ngoài màn hình nền hoặc tệp <code>open_5_chrome_ports.bat</code> để mở 5 hồ sơ cách ly hoàn toàn.</p>
+        <div class="tools-grid">
+          <div class="tool-card"><div class="tool-port">Cổng 9222</div><strong>Facebook Cá nhân &amp; Trang</strong><div class="group-tag">Thân bài sạch link · First Comment</div></div>
+          <div class="tool-card"><div class="tool-port">Cổng 9223</div><strong>YouTube &amp; Shorts</strong><div class="group-tag">Phim ngang 16:9 &amp; Shorts 9:16</div></div>
+          <div class="tool-card"><div class="tool-port">Cổng 9224</div><strong>TikTok</strong><div class="group-tag">Video dọc Safe Zone</div></div>
+          <div class="tool-card"><div class="tool-port">Cổng 9225</div><strong>Gumroad &amp; Amazon KDP</strong><div class="group-tag">Xuất bản Ebook đơn ngữ</div></div>
+          <div class="tool-card"><div class="tool-port">Cổng 9226</div><strong>GitHub Pages Toàn cầu</strong><div class="group-tag">Đồng bộ web 0 đồng</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Telegram Remote OS & Guardrails -->
+    <section id="tab-remote" class="hidden">
+      <div class="section-box">
+        <h2>Trạm Chỉ Huy Telegram 2 Chiều (Điều Khiển Khi Máy Ở Nhà Tắt)</h2>
+        <div class="tools-grid">
+          <div class="tool-card"><div class="tool-port">/trangthai</div><div>Kiểm tra CPU, RAM, ổ đĩa, đường link website và số lệnh đang chờ trong hàng đợi.</div></div>
+          <div class="tool-card"><div class="tool-port">/giaoviec &lt;nội dung&gt;</div><div>Gửi lệnh chữ hoặc tin nhắn thoại tiếng Việt ghi thẳng vào <code>task_queue.json</code>.</div></div>
+          <div class="tool-card"><div class="tool-port">/duyet</div><div>Xem danh sách bản nháp đang chờ xác nhận Human-in-the-Loop trước khi phát hành.</div></div>
+          <div class="tool-card"><div class="tool-port">/ngu</div><div>Đưa máy tính vào chế độ nghỉ tiết kiệm điện (Sleep / Hibernate).</div></div>
+          <div class="tool-card"><div class="tool-port">/tatmay</div><div>Tắt máy an toàn sau 15 giây (<code>shutdown /s /t 15</code>).</div></div>
+          <div class="tool-card"><div class="tool-port">Tự thức dậy</div><div>Ổ cắm Wi-Fi thông minh + BIOS <em>Restore on AC Power Loss = Power On</em> tự báo danh qua Telegram khi bật máy.</div></div>
+        </div>
+      </div>
+      <div class="section-box">
+        <h2>Trạm Kiểm Duyệt Ngôn Từ &amp; Tự Động Xuất Bản</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button class="btn btn-gold btn-sm" onclick="copyText('python 07_Nhat_Ky_Tu_Nang_Cap/drh_guard.py --check index.html', 'Đã sao chép lệnh kiểm duyệt drh_guard.py')">Lệnh drh_guard.py</button>
+          <button class="btn btn-emerald btn-sm" onclick="copyText('python 07_Nhat_Ky_Tu_Nang_Cap/self_evolver.py', 'Đã sao chép lệnh tự nâng cấp self_evolver.py')">Lệnh self_evolver.py</button>
+          <button class="btn btn-sm" onclick="copyText('powershell -ExecutionPolicy Bypass -File .\\auto_publish_github.ps1', 'Đã sao chép lệnh đồng bộ GitHub Pages')">Lệnh auto_publish_github.ps1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: Form thêm tài sản mới -->
+    <section id="tab-add" class="hidden">
+      <div class="section-box">
+        <h2>Thêm Tài Sản Số Mới &amp; Xuất JSON (Cập Nhật Ngay)</h2>
+        <form id="addAssetForm" class="form-grid" onsubmit="handleAddAsset(event)">
+          <div>
+            <label style="font-size:.82rem;color:var(--muted);">Tên tài sản số</label>
+            <input type="text" id="newTitle" required placeholder="Ví dụ: Cẩm nang giữ hơi thở sâu">
+          </div>
+          <div>
+            <label style="font-size:.82rem;color:var(--muted);">Nhóm</label>
+            <select id="newGroup">
+              <option value="Thân">Thân</option>
+              <option value="Tâm">Tâm</option>
+              <option value="Trí">Trí</option>
+              <option value="Video">Video</option>
+              <option value="Kinh Doanh">Kinh Doanh</option>
+              <option value="Hệ Thống">Hệ Thống</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:.82rem;color:var(--muted);">Tầng giá trị</label>
+            <select id="newTier">
+              <option value="T1">Tầng 1 — Quà Tặng Phễu (0đ)</option>
+              <option value="T2">Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)</option>
+              <option value="T3">Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)</option>
+              <option value="T4">Tầng 4 — B2B &amp; Cố Vấn VIP ($1,500–$5,000+)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:.82rem;color:var(--muted);">Giá hiển thị</label>
+            <input type="text" id="newPrice" value="0đ" required>
+          </div>
+          <div class="form-full">
+            <label style="font-size:.82rem;color:var(--muted);">Mô tả ngắn</label>
+            <input type="text" id="newSummary" required placeholder="Tóm tắt gọn gàng giá trị cốt lõi...">
+          </div>
+          <div class="form-full">
+            <label style="font-size:.82rem;color:var(--muted);">Câu lệnh 1-Click sao chép</label>
+            <textarea id="newCommand" rows="3" required placeholder="Nhập câu lệnh hoặc lệnh PowerShell/Python..."></textarea>
+          </div>
+          <div class="form-full" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="submit" class="btn btn-gold">Thêm vào Siêu Thị &amp; Xuất JSON</button>
+            <button type="button" class="btn btn-emerald" onclick="exportCatalogJson()">Tải về catalog.json</button>
+            <button type="button" class="btn" onclick="copyCatalogJson()">Sao chép JSON đầy đủ</button>
+          </div>
+        </form>
+        <div id="exportedJsonWrap" class="hidden" style="margin-top:14px;">
+          <div class="cmd-box" id="exportedJsonBox" style="max-height:240px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Bản quyền duy nhất: <strong style="color:var(--gold);">DRHAODUONG</strong> · Hệ điều hành tự chủ V1000</span>
+      <span>Mọi chia sẻ mang tính giáo dục thói quen sống, không thay thế tư vấn chuyên môn.</span>
+    </footer>
+  </main>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-backdrop hidden" id="detailModal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div>
+        <h3 id="mTitle"></h3>
+        <div id="mMeta" style="color:var(--muted);font-size:.84rem;"></div>
+      </div>
+      <button class="btn btn-sm" onclick="closeModal()">Đóng</button>
+    </div>
+    <p id="mSummary" style="margin:12px 0;color:#CBD5E1;"></p>
+    <div class="detail-block"><strong>Bản chất</strong><span id="mEssence"></span></div>
+    <div class="detail-block"><strong>Ví dụ</strong><span id="mExample"></span></div>
+    <div class="detail-block"><strong>Ứng dụng</strong><span id="mApplication"></span></div>
+    <div style="margin-top:14px;">
+      <div style="font-size:.8rem;color:var(--gold);font-weight:700;margin-bottom:6px;">CÂU LỆNH 1-CLICK</div>
+      <div class="cmd-box" id="mCommand"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;">
+      <button class="btn btn-gold" id="mCopyBtn">SAO CHÉP LỆNH 1-CLICK</button>
+      <a class="btn btn-emerald hidden" id="mOpenLink" target="_self">Mở tài nguyên</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+// Dữ liệu dự phòng nội bộ để mở offline file:// không gặp lỗi CORS
+const FALLBACK_CATALOG = {
+  version: "1.0.0",
+  owner: "DRHAODUONG",
+  tiers: [
+    { id: "T1", label: "Tầng 1 — Quà Tặng Phễu (0đ)", badge: "Miễn Phí" },
+    { id: "T2", label: "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)", badge: "VIP" },
+    { id: "T3", label: "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)", badge: "VIP" },
+    { id: "T4", label: "Tầng 4 — B2B & Cố Vấn VIP ($1,500–$5,000+)", badge: "VIP" }
+  ],
+  groups: ["Thân", "Tâm", "Trí", "Video", "Kinh Doanh", "Hệ Thống"],
+  assets: [
+    {
+      id: "t1-ban-do-4d-60s",
+      title: "Bản Đồ Tương Tác HTML 4D 60 Giây",
+      group: "Thân", tier: "T1", tier_label: "Tầng 1 — Quà Tặng Phễu (0đ)", price: "0đ", badge: "Miễn Phí",
+      summary: "Sơ đồ một trang giúp bạn nhìn thấu năng lượng Thân – Tâm – Trí chỉ trong 60 giây mở mắt buổi sáng.",
+      essence: "Cỗ xe đời người muốn đi xa phải kiểm tra ba đồng hồ áp suất trước khi rồ ga: thể lực, độ tĩnh tâm và độ sáng trí.",
+      example: "Thay vì đọc tin ngay khi thức giấc, bạn mở bản đồ 60 giây, chấm điểm 3 trục rồi mới chọn việc ưu tiên.",
+      application: "Mở bài giảng HTML 4D mẫu, lật thẻ 3D và đặt lịch nhắc lúc 06:00 mỗi sáng.",
+      command: "Hãy đóng vai DRHAODUONG, giọng trầm chậm sâu, xưng mình - bạn. Lập giúp mình bản đồ tự soi Thân - Tâm - Trí trong 60 giây buổi sáng theo cấu trúc Bản chất -> Ví dụ -> Ứng dụng.",
+      url: "./posts/2026-12-20-1115/index.html"
+    },
+    {
+      id: "t1-cam-nang-so-0",
+      title: "Cẩm Nang Bắt Đầu Từ Số 0",
+      group: "Tâm", tier: "T1", tier_label: "Tầng 1 — Quà Tặng Phễu (0đ)", price: "0đ", badge: "Miễn Phí",
+      summary: "Lộ trình gọn nhẹ dành cho người trung niên muốn dựng tài sản số đầu tiên mà không cần rành kỹ thuật.",
+      essence: "Người từng trải không thiếu kinh nghiệm, chỉ thiếu một chiếc khung đơn giản để gói lại những gì đã sống qua.",
+      example: "Như gốc bonsai qua giông bão, mỗi lần vượt qua khó khăn đều là một bài học quý cho người đi sau.",
+      application: "Viết 3 bài học lớn nhất trong 5 năm qua theo khung Bản chất -> Ví dụ -> Ứng dụng rồi lưu vào kho HTML 4D.",
+      command: "Hãy đóng vai DRHAODUONG, lập lộ trình 7 ngày bắt đầu xây dựng tài sản số đầu tiên từ số 0 cho người không rành kỹ thuật, mỗi ngày 20 phút.",
+      url: ""
+    },
+    {
+      id: "t1-phien-dich-sieu-cau-lenh",
+      title: "Bộ Phiên Dịch Tiếng Người Sang Siêu Câu Lệnh",
+      group: "Trí", tier: "T1", tier_label: "Tầng 1 — Quà Tặng Phễu (0đ)", price: "0đ", badge: "Miễn Phí",
+      summary: "Chuyển câu nói mộc mạc đời thường thành câu lệnh kỹ thuật mạch lạc theo quy tắc 80–10–10.",
+      essence: "Bạn giữ 10% đầu (ý định) và 10% cuối (duyệt phát hành); 80% việc lặp lại để hệ thống làm.",
+      example: "Một câu nói ngắn được bổ sung đầy đủ vai trò, giọng văn, ẩn dụ và chốt chặn an toàn ngôn từ.",
+      application: "Dùng ngay khung Tiếng Người ở thanh bên trái để chuyển hóa và xác nhận HITL.",
+      command: "Chuyển câu nói mộc mạc sau thành Siêu Câu Lệnh 4 mảnh ghép (Vai trò, Bối cảnh, Nhiệm vụ, Kỷ luật ngôn từ DRHAODUONG): [Ý định của bạn].",
+      url: ""
+    },
+    {
+      id: "t2-bo-3-mau-html-4d",
+      title: "Bộ 3 Mẫu Học Liệu HTML 4D Đa Chế Độ",
+      group: "Trí", tier: "T2", tier_label: "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)", price: "$27", badge: "VIP",
+      summary: "Ba khung HTML một tệp độc lập hỗ trợ 5 chế độ hiển thị, bút vẽ màn hình, thẻ lật 3D và giọng đọc tiếng Việt.",
+      essence: "Học liệu sống giúp người đọc vừa nghe, vừa nhìn, vừa chạm lật thẻ nên nhớ sâu hơn nhiều.",
+      example: "Chuyển mượt giữa Điện Ảnh 4D và Sketchnote để khoanh tròn ngay trên màn hình khi chia sẻ.",
+      application: "Chạy publish_4d_post.py để sinh bài mới vào posts/YYYY-MM-DD-HHMM/index.html không ghi đè.",
+      command: "python 03_Hoc_Lieu_4D_Va_Ebook/publish_4d_post.py --title \"Tên bài giảng mới\"",
+      url: ""
+    },
+    {
+      id: "t2-so-tay-21-ngay",
+      title: "Sổ Tay Thực Hành 21 Ngày (Ô 2 Kim Cương)",
+      group: "Thân", tier: "T2", tier_label: "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)", price: "$37", badge: "VIP",
+      summary: "Khung rèn nhịp sinh học 21 ngày tập trung vào việc quan trọng nhưng không khẩn cấp (Ô 2 Kim Cương).",
+      essence: "Ngọn đèn cạn dầu không tắt trong một đêm; nó mờ dần khi ta quên chăm chút phần lõi.",
+      example: "30 phút sáng đi bộ chậm, uống nước ấm và viết 3 dòng biết ơn nạp lại năng lượng cả ngày.",
+      application: "Kết hợp 8106 OpenHabitTracker và 8103 Memos theo dõi liên tục 21 ngày.",
+      command: "Hãy thiết kế lịch thực hành 21 ngày theo Ô 2 Kim Cương cho trục Thân - Tâm - Trí, giọng DRHAODUONG.",
+      url: ""
+    },
+    {
+      id: "t2-kho-5-bao-boi-cau-lenh",
+      title: "Kho 5 Bảo Bối Câu Lệnh 4 Mảnh Ghép",
+      group: "Kinh Doanh", tier: "T2", tier_label: "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)", price: "$47", badge: "VIP",
+      summary: "Bộ 5 khuôn câu lệnh viết bài sâu, đóng gói sản phẩm, tóm tắt sách, dựng kịch bản video và phản biện chiến lược.",
+      essence: "Câu lệnh rõ gồm 4 phần: Vai trò, Dữ liệu thật, Cấu trúc xuất ra và Chốt chặn chất lượng.",
+      example: "Bài mạng xã hội tự giữ thân bài sạch đường dẫn và tách riêng bình luận đầu tiên.",
+      application: "Sao chép khuôn cần dùng, điền nội dung rồi duyệt qua drh_guard.py.",
+      command: "Áp dụng khung 4 mảnh ghép DRHAODUONG: [1] Vai trò; [2] Chủ đề; [3] Cấu trúc Bản chất -> Ví dụ -> Ứng dụng; [4] Không từ cấm, tách link xuống bình luận đầu.",
+      url: ""
+    },
+    {
+      id: "t3-ebook-kdp-gumroad",
+      title: "Xưởng Ebook Chuẩn Amazon KDP & Gumroad",
+      group: "Kinh Doanh", tier: "T3", tier_label: "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)", price: "$97", badge: "VIP",
+      summary: "Đóng gói sách điện tử đơn ngữ thuần khiết chuẩn Unicode NFC, sẵn sàng xuất bản toàn cầu.",
+      essence: "Viết một lần, phục vụ độc giả nhiều quốc gia khi tách bạch chuẩn bản Việt và bản Anh.",
+      example: "Gom 7 bài trong kho posts/ thành Ebook 7 chương gọn gàng.",
+      application: "Chạy build_kdp_ebook.py và kiểm duyệt sạch Markdown thô bằng drh_guard.py.",
+      command: "python 03_Hoc_Lieu_4D_Va_Ebook/build_kdp_ebook.py",
+      url: ""
+    },
+    {
+      id: "t3-xuong-video-3-trong-1",
+      title: "Xưởng Video MP4 3-Trong-1 (0 Đồng)",
+      group: "Video", tier: "T3", tier_label: "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)", price: "$147", badge: "VIP",
+      summary: "Xuất đồng thời phim dọc 9:16, phim ngang 16:9, nhạc nền 432Hz/528Hz và lưới kiểm định 7 khung hình.",
+      essence: "Một kịch bản sâu sắc nên chuyển thể thành nhiều định dạng cùng lúc.",
+      example: "Từ 1 tệp JSON 7 cảnh xuất đủ video dọc, ngang và grid_audit.jpg.",
+      application: "Sửa sample_script.json rồi chạy cinema_v1000_factory.py.",
+      command: "python 02_Xuong_Video_3_Trong_1_0_Dong/cinema_v1000_factory.py --script 02_Xuong_Video_3_Trong_1_0_Dong/sample_script.json",
+      url: "./02_Xuong_Video_3_Trong_1_0_Dong/output/grid_audit.jpg"
+    },
+    {
+      id: "t3-auto-clipper",
+      title: "Auto-Clipper Cắt Highlight Thông Minh",
+      group: "Video", tier: "T3", tier_label: "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)", price: "$127", badge: "VIP",
+      summary: "Dán 1 đường dẫn video dài để tự trích phụ đề, chọn đoạn đắt giá và cắt chuỗi video dọc 9:16.",
+      essence: "Giá trị của buổi chia sẻ dài thường cô đọng trong vài phút chân thật nhất.",
+      example: "Cắt nhanh 3 đoạn ngắn giàu giá trị kèm thanh tiêu đề vùng an toàn.",
+      application: "Chạy auto_clipper.py kèm đường dẫn YouTube hoặc tệp MP4 cục bộ.",
+      command: "python 02_Xuong_Video_3_Trong_1_0_Dong/auto_clipper.py --url \"https://www.youtube.com/watch?v=ID\" --max-clips 3",
+      url: ""
+    },
+    {
+      id: "t3-tram-kiem-duyet-drh-guard",
+      title: "Trạm Kiểm Duyệt Ngôn Từ drh_guard.py",
+      group: "Hệ Thống", tier: "T3", tier_label: "Tầng 3 — Sản Phẩm Chủ Lực ($97–$197)", price: "$197", badge: "VIP",
+      summary: "Kiểm tra Unicode NFC, từ cấm, Markdown thô và tách link xuống bình luận đầu tiên.",
+      essence: "Uy tín thương hiệu cần được bảo vệ tự động trước mỗi lần xuất bản.",
+      example: "Tô đỏ từ cần sửa và giữ nút chờ con người xác nhận cuối cùng.",
+      application: "Chạy drh_guard.py --check trước khi đẩy tệp lên web.",
+      command: "python 07_Nhat_Ky_Tu_Nang_Cap/drh_guard.py --check index.html",
+      url: ""
+    },
+    {
+      id: "t4-white-label-4d",
+      title: "Chuyển Giao White-Label Nhà Máy Tri Thức 4D",
+      group: "Kinh Doanh", tier: "T4", tier_label: "Tầng 4 — B2B & Cố Vấn VIP ($1,500–$5,000+)", price: "$1,500", badge: "VIP",
+      summary: "Bộ khung học liệu HTML 4D, siêu thị tài sản số và quy trình xuất bản riêng cho chuyên gia hoặc tổ chức.",
+      essence: "Giúp đội ngũ đào tạo sở hữu thư viện tri thức nội bộ 0 đồng chi phí duy trì.",
+      example: "Triển khai trọn bộ web tĩnh và bộ kiểm duyệt ngôn từ cho doanh nghiệp.",
+      application: "Tùy chỉnh thương hiệu, catalog.json và đồng bộ GitHub Pages.",
+      command: "Soạn đề xuất chuyển giao White-Label Nhà máy Tri thức 4D theo Bản chất -> Lộ trình 4 tuần -> Quyền lợi bàn giao.",
+      url: ""
+    },
+    {
+      id: "t4-de-che-v1000-tron-goi",
+      title: "Triển Khai Hệ Sinh Thái Đế Chế V1000 Trọn Gói",
+      group: "Hệ Thống", tier: "T4", tier_label: "Tầng 4 — B2B & Cố Vấn VIP ($1,500–$5,000+)", price: "$5,000", badge: "VIP",
+      summary: "Lắp đặt và đồng bộ trọn vẹn 8 phân hệ V1000: Bảng AI, Video 3-trong-1, 6 công cụ offline, 5 Chrome CDP và Telegram từ xa.",
+      essence: "Người chủ giữ trọn quyền sở hữu dữ liệu và thời gian của mình.",
+      example: "Giao việc qua Telegram lúc máy tắt, sáng hôm sau nghiệm thu link web sống.",
+      application: "Chạy đồng bộ auto_publish_github.ps1 và lịch tự hành 05:00 / 06:00.",
+      command: "powershell -ExecutionPolicy Bypass -File .\\auto_publish_github.ps1",
+      url: ""
+    }
+  ]
+};
+
+const FALLBACK_POSTS = [
+  {
+    slug: "2026-12-20-1115",
+    title: "Bản Đồ 60 Giây Soi Chiếu Thân – Tâm – Trí",
+    group: "Thân",
+    summary: "Học liệu tương tác 4D giúp bạn nhìn lại cỗ xe đời người, giữ gốc bonsai vững vàng giữa nhịp sống bận rộn.",
+    date: "20/12/2026",
+    url: "./posts/2026-12-20-1115/index.html"
+  }
+];
+
+const OFFLINE_TOOLS = [
+  { port: 8101, name: "Stirling-PDF", desc: "Gộp/nén PDF, che đen SĐT (True Redaction), gắn QR Zalo, watermark." },
+  { port: 8102, name: "Actual Budget", desc: "Quản trị tài chính 5 hũ, xuất JSON cục bộ." },
+  { port: 8103, name: "Memos", desc: "Nhật ký biết ơn & lịch nhiệt 91 ngày." },
+  { port: 8104, name: "Excalidraw Studio", desc: "Vẽ sơ đồ tư duy xuất PNG ký tên DRHAODUONG." },
+  { port: 8105, name: "LosslessCut", desc: "Cắt video siêu tốc giữ nét gốc." },
+  { port: 8106, name: "OpenHabitTracker", desc: "Theo dõi thói quen Thân–Tâm–Trí & Pomodoro 50/10." }
+];
+
+let catalogData = JSON.parse(JSON.stringify(FALLBACK_CATALOG));
+let activeTier = "ALL";
+let postsData = [...FALLBACK_POSTS];
+
+function removeAccents(str) {
+  return String(str || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d").replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+}
+
+function copyText(text, okMsg = "Đã sao chép lệnh 1-Click!") {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else {
+    fallbackCopy(text, okMsg);
+  }
+}
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  showToast(okMsg);
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+// Accessibility font size
+function setFontSize(px, btn) {
+  document.documentElement.style.setProperty("--fs", px + "px");
+  localStorage.setItem("drh_v1000_fs", String(px));
+  document.querySelectorAll(".font-controls button").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+// Tabs
+function showTab(id, btn) {
+  ["store","posts","video","tools","remote","add"].forEach(t => {
+    document.getElementById("tab-" + t).classList.toggle("hidden", t !== id);
+  });
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+}
+
+// Sessions (localStorage)
+function getSessions() {
+  try {
+    const arr = JSON.parse(localStorage.getItem("drh_v1000_sessions") || "[]");
+    if (Array.isArray(arr) && arr.length) return arr;
+  } catch (e) {}
+  return [{ id: "s1", name: "Phiên điều hành sáng", note: "" }];
+}
+function saveSessions(list) { localStorage.setItem("drh_v1000_sessions", JSON.stringify(list)); }
+function renderSessions() {
+  const list = getSessions();
+  const activeId = localStorage.getItem("drh_v1000_active_session") || list[0].id;
+  const wrap = document.getElementById("sessionList");
+  wrap.innerHTML = list.map(s => `
+    <div class="session-item ${s.id === activeId ? 'active' : ''}" onclick="selectSession('${escapeHtml(s.id)}')">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(s.name)}</span>
+      ${list.length > 1 ? `<button class="session-del" onclick="event.stopPropagation();deleteSession('${escapeHtml(s.id)}')" title="Xóa phiên">×</button>` : ''}
+    </div>
+  `).join("");
+}
+function createSession() {
+  const list = getSessions();
+  const id = "s" + Date.now();
+  const d = new Date();
+  list.unshift({ id, name: "Phiên " + d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0") + " (" + d.getDate() + "/" + (d.getMonth()+1) + ")" });
+  saveSessions(list);
+  localStorage.setItem("drh_v1000_active_session", id);
+  renderSessions();
+  showToast("Đã tạo phiên làm việc mới.");
+}
+function selectSession(id) {
+  localStorage.setItem("drh_v1000_active_session", id);
+  renderSessions();
+}
+function deleteSession(id) {
+  const list = getSessions().filter(s => s.id !== id);
+  saveSessions(list);
+  renderSessions();
+}
+
+function savePreferences() {
+  localStorage.setItem("drh_v1000_prefs", JSON.stringify({
+    model: document.getElementById("modelSelect").value,
+    skills: document.getElementById("tglSkills").checked,
+    mcp: document.getElementById("tglMcp").checked,
+    plugins: document.getElementById("tglPlugins").checked
+  }));
+}
+function loadPreferences() {
+  try {
+    const p = JSON.parse(localStorage.getItem("drh_v1000_prefs") || "null");
+    if (p) {
+      document.getElementById("modelSelect").value = p.model || "flash";
+      document.getElementById("tglSkills").checked = p.skills !== false;
+      document.getElementById("tglMcp").checked = p.mcp !== false;
+      document.getElementById("tglPlugins").checked = p.plugins !== false;
+    }
+  } catch (e) {}
+  const fs = parseInt(localStorage.getItem("drh_v1000_fs") || "16", 10);
+  if (fs === 14) setFontSize(14, document.getElementById("fsSmall"));
+  else if (fs === 19) setFontSize(19, document.getElementById("fsLarge"));
+  else setFontSize(16, document.getElementById("fsNormal"));
+}
+
+// Tiếng người -> Siêu Câu Lệnh (80-10-10 + HITL)
+function translateIntent() {
+  const raw = document.getElementById("humanIntent").value.trim();
+  if (!raw) { showToast("Bạn hãy nhập một câu ý định trước nhé."); return; }
+  const model = document.getElementById("modelSelect").value === "pro" ? "Pro / Carbon (Chuyên sâu)" : "Flash / Hydrogen (Nhẹ 0đ)";
+  const prompt = `[VAI TRÒ] Tác giả duy nhất DRHAODUONG — giọng trầm chậm sâu, xưng mình - bạn, trục Thân – Tâm – Trí.\n` +
+    `[MODEL ĐỀ XUẤT] ${model}\n` +
+    `[YÊU CẦU GỐC] ${raw}\n` +
+    `[CẤU TRÚC] Bản chất -> Ví dụ -> Ứng dụng (ẩn dụ: cỗ xe đời người, ngọn đèn cạn dầu, gốc bonsai qua giông bão).\n` +
+    `[KỶ LUẬT AN TOÀN] Sạch đường dẫn trong thân bài (đẩy xuống bình luận đầu), Unicode NFC, tránh từ cấm y khoa và giữ chốt chờ duyệt cuối (Human-in-the-Loop).`;
+  document.getElementById("superPromptOut").textContent = prompt;
+  document.getElementById("hitlBox").classList.remove("hidden");
+  showToast("Đã chuyển hóa xong. Mời bạn xác nhận HITL.");
+}
+function approveAndCopyPrompt() {
+  const txt = document.getElementById("superPromptOut").textContent;
+  copyText(txt, "Đã xác nhận HITL và sao chép Siêu Câu Lệnh!");
+}
+
+// Filters & Catalog Rendering
+function populateFilters() {
+  const gf = document.getElementById("groupFilter");
+  const tf = document.getElementById("tierFilter");
+  gf.innerHTML = '<option value="ALL">Tất cả nhóm</option>' +
+    (catalogData.groups || []).map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join("");
+  tf.innerHTML = '<option value="ALL">Tất cả tầng giá trị</option>' +
+    (catalogData.tiers || []).map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.label)}</option>`).join("");
+  const chips = document.getElementById("tierChips");
+  chips.innerHTML = `<button class="chip ${activeTier === 'ALL' ? 'active' : ''}" onclick="setTierChip('ALL')">Tất cả (${catalogData.assets.length})</button>` +
+    (catalogData.tiers || []).map(t => {
+      const cnt = catalogData.assets.filter(a => a.tier === t.id).length;
+      return `<button class="chip ${activeTier === t.id ? 'active' : ''}" onclick="setTierChip('${escapeHtml(t.id)}')">${escapeHtml(t.label)} (${cnt})</button>`;
+    }).join("");
+}
+function setTierChip(tierId) {
+  activeTier = tierId;
+  document.getElementById("tierFilter").value = tierId;
+  populateFilters();
+  renderCatalog();
+}
+function renderCatalog() {
+  const q = removeAccents(document.getElementById("searchInput").value.trim());
+  const grp = document.getElementById("groupFilter").value;
+  const tierSel = document.getElementById("tierFilter").value;
+  activeTier = tierSel;
+
+  const list = (catalogData.assets || []).filter(a => {
+    if (grp !== "ALL" && a.group !== grp) return false;
+    if (tierSel !== "ALL" && a.tier !== tierSel) return false;
+    if (q) {
+      const hay = removeAccents([a.title, a.summary, a.group, a.tier_label, a.essence, a.command].join(" "));
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  document.getElementById("catalogStatus").textContent = `Đang hiển thị ${list.length} / ${catalogData.assets.length} tài sản số · Bản quyền DRHAODUONG`;
+  const grid = document.getElementById("assetGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;color:var(--muted);">Không tìm thấy tài sản phù hợp bộ lọc hiện tại.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(a => {
+    const isFree = (a.badge || "").toLowerCase().includes("miễn");
+    return `
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="badge ${isFree ? 'badge-free' : 'badge-vip'}">${escapeHtml(a.badge)} · ${escapeHtml(a.price)}</span>
+          <span class="group-tag">${escapeHtml(a.group)}</span>
+        </div>
+        <h3>${escapeHtml(a.title)}</h3>
+        <div class="card-tier">${escapeHtml(a.tier_label)}</div>
+        <p>${escapeHtml(a.summary)}</p>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-gold btn-sm" style="flex:1" onclick="copyAssetCmd('${escapeHtml(a.id)}')">SAO CHÉP LỆNH 1-CLICK</button>
+        <button class="btn btn-sm" onclick="openDetail('${escapeHtml(a.id)}')">Xem Chi Tiết</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function copyAssetCmd(id) {
+  const a = (catalogData.assets || []).find(x => x.id === id);
+  if (a) copyText(a.command, `Đã sao chép lệnh: ${a.title}`);
+}
+function openDetail(id) {
+  const a = (catalogData.assets || []).find(x => x.id === id);
+  if (!a) return;
+  document.getElementById("mTitle").textContent = a.title;
+  document.getElementById("mMeta").textContent = `${a.group} · ${a.tier_label} · ${a.badge} (${a.price})`;
+  document.getElementById("mSummary").textContent = a.summary;
+  document.getElementById("mEssence").textContent = a.essence || "Đang cập nhật.";
+  document.getElementById("mExample").textContent = a.example || "Đang cập nhật.";
+  document.getElementById("mApplication").textContent = a.application || "Đang cập nhật.";
+  document.getElementById("mCommand").textContent = a.command;
+  document.getElementById("mCopyBtn").onclick = () => copyText(a.command, `Đã sao chép lệnh: ${a.title}`);
+  const lnk = document.getElementById("mOpenLink");
+  if (a.url) {
+    lnk.href = a.url;
+    lnk.classList.remove("hidden");
+  } else {
+    lnk.classList.add("hidden");
+  }
+  document.getElementById("detailModal").classList.remove("hidden");
+}
+function closeModal() { document.getElementById("detailModal").classList.add("hidden"); }
+
+// Posts Gallery
+function renderPosts() {
+  const grid = document.getElementById("postsGrid");
+  grid.innerHTML = postsData.map(p => `
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="badge badge-free">Học liệu 4D</span>
+          <span class="group-tag">${escapeHtml(p.group || "Thân")} · ${escapeHtml(p.date || "")}</span>
+        </div>
+        <h3>${escapeHtml(p.title)}</h3>
+        <p>${escapeHtml(p.summary)}</p>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-gold btn-sm" style="width:100%" href="${escapeHtml(p.url)}">Mở bài giảng 4D tương tác</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+// Offline 6 Tools Grid
+function renderOfflineTools() {
+  document.getElementById("offlineToolsGrid").innerHTML = OFFLINE_TOOLS.map(t => `
+    <div class="tool-card">
+      <div>
+        <div class="tool-port">127.0.0.1:${t.port} · CPU-only</div>
+        <strong style="display:block;margin:4px 0;">${escapeHtml(t.name)}</strong>
+        <div style="color:var(--muted);font-size:.84rem;">${escapeHtml(t.desc)}</div>
+      </div>
+      <a class="btn btn-emerald btn-sm" href="http://127.0.0.1:${t.port}" target="_blank" rel="noopener">Mở cổng ${t.port}</a>
+    </div>
+  `).join("");
+}
+
+// Add New Asset Form -> JSON
+function handleAddAsset(e) {
+  e.preventDefault();
+  const tierId = document.getElementById("newTier").value;
+  const tierObj = (catalogData.tiers || []).find(t => t.id === tierId) || { label: tierId, badge: tierId === "T1" ? "Miễn Phí" : "VIP" };
+  const item = {
+    id: "custom-" + Date.now(),
+    title: document.getElementById("newTitle").value.trim().normalize("NFC"),
+    group: document.getElementById("newGroup").value,
+    tier: tierId,
+    tier_label: tierObj.label,
+    price: document.getElementById("newPrice").value.trim(),
+    badge: tierObj.badge,
+    summary: document.getElementById("newSummary").value.trim().normalize("NFC"),
+    essence: "Tài sản mới do DRHAODUONG bổ sung trực tiếp trên bảng điều khiển V1000.",
+    example: "Mở từ Siêu thị Tài sản Số để tra cứu và sao chép một chạm.",
+    application: "Bấm Xuất JSON và chạy auto_publish_github.ps1 để đồng bộ toàn cầu.",
+    command: document.getElementById("newCommand").value.trim().normalize("NFC"),
+    url: ""
+  };
+  catalogData.assets.unshift(item);
+  catalogData.updated_at = new Date().toISOString();
+  populateFilters();
+  renderCatalog();
+  const jsonStr = JSON.stringify(catalogData, null, 2);
+  document.getElementById("exportedJsonBox").textContent = jsonStr;
+  document.getElementById("exportedJsonWrap").classList.remove("hidden");
+  showToast("Đã thêm tài sản mới và tạo JSON sẵn sàng lưu!");
+}
+function exportCatalogJson() {
+  const blob = new Blob([JSON.stringify(catalogData, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "catalog.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("Đã tải tệp catalog.json về máy.");
+}
+function copyCatalogJson() {
+  copyText(JSON.stringify(catalogData, null, 2), "Đã sao chép toàn bộ catalog.json!");
+}
+
+async function initData() {
+  loadPreferences();
+  renderSessions();
+  renderOfflineTools();
+  populateFilters();
+  renderCatalog();
+  renderPosts();
+
+  // Attempt dynamic fetch (works on HTTP/GitHub Pages; silent fallback on file://)
+  try {
+    const r = await fetch("./catalog.json?v=" + Date.now());
+    if (r.ok) {
+      const json = await r.json();
+      if (json && Array.isArray(json.assets)) {
+        catalogData = json;
+        populateFilters();
+        renderCatalog();
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const r2 = await fetch("./data/posts.json?v=" + Date.now());
+    if (r2.ok) {
+      const pj = await r2.json();
+      if (Array.isArray(pj) && pj.length) {
+        postsData = pj;
+        renderPosts();
+      }
+    }
+  } catch (e) {}
+}
+initData();
+</script>
+</body>
+</html>

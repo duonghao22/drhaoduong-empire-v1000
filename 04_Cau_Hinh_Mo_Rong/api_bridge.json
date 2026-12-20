@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "owner": "DRHAODUONG",
+  "policy": "Ưu tiên tầng miễn phí 0 đồng; tự động chuyển đổi (Auto-Failover) khi gặp mã 429, 503 hoặc hết hạn mức. Tuyệt đối chỉ khai báo TÊN biến môi trường, không lưu khóa thật tại đây.",
+  "routing_rules": {
+    "light_tasks": ["Flash", "Hydrogen", "mini", "haiku", "llama-3.1-8b-instant"],
+    "heavy_tasks": ["Pro", "Carbon", "sonnet", "deepseek-reasoner", "gpt-4o"]
+  },
+  "cooldown_seconds": 90,
+  "max_retries_per_provider": 1,
+  "providers": [
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "priority": 1,
+      "enabled": true,
+      "api_key_env": "GEMINI_API_KEY",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "models": {
+        "light": "gemini-2.0-flash",
+        "heavy": "gemini-2.5-pro"
+      },
+      "free_tier": true
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "priority": 2,
+      "enabled": true,
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "base_url": "https://api.deepseek.com/chat/completions",
+      "models": {
+        "light": "deepseek-chat",
+        "heavy": "deepseek-reasoner"
+      },
+      "free_tier": false
+    },
+    {
+      "id": "claude",
+      "name": "Anthropic Claude",
+      "priority": 3,
+      "enabled": true,
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "base_url": "https://api.anthropic.com/v1/messages",
+      "models": {
+        "light": "claude-3-5-haiku-latest",
+        "heavy": "claude-3-7-sonnet-latest"
+      },
+      "free_tier": false
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "priority": 4,
+      "enabled": true,
+      "api_key_env": "OPENAI_API_KEY",
+      "base_url": "https://api.openai.com/v1/chat/completions",
+      "models": {
+        "light": "gpt-4o-mini",
+        "heavy": "gpt-4o"
+      },
+      "free_tier": false
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "priority": 5,
+      "enabled": true,
+      "api_key_env": "GROQ_API_KEY",
+      "base_url": "https://api.groq.com/openai/v1/chat/completions",
+      "models": {
+        "light": "llama-3.1-8b-instant",
+        "heavy": "llama-3.3-70b-versatile"
+      },
+      "free_tier": true
+    }
+  ]
+}

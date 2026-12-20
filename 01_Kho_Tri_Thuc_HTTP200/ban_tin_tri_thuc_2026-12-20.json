@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-12-20T11:17:16+07:00",
+  "owner": "DRHAODUONG",
+  "sources_total": 3,
+  "sources_http200": 3,
+  "results": [
+    {
+      "name": "OpenAlex — Nghiên cứu giấc ngủ & tuổi thọ",
+      "domain": "Thân",
+      "url": "https://api.openalex.org/works?search=sleep+longevity+executive+health&per-page=3",
+      "status_code": 200,
+      "http_ok": true,
+      "highlights": [
+        {
+          "title": "Mediterranean Diet on Sleep: A Health Alliance",
+          "meta": "2022",
+          "ref": "https://doi.org/10.3390/nu14142998"
+        },
+        {
+          "title": "Sleep Health",
+          "meta": "2024",
+          "ref": "https://doi.org/10.3390/ctn8010008"
+        },
+        {
+          "title": "Sleep, Fatigue, and Functional Health in Psychotic Patients",
+          "meta": "2013",
+          "ref": "https://doi.org/10.1155/2013/425826"
+        }
+      ]
+    },
+    {
+      "name": "Crossref — Thói quen & tâm trí tĩnh tại",
+      "domain": "Tâm",
+      "url": "https://api.crossref.org/works?query=mindfulness+stress+resilience&rows=3",
+      "status_code": 200,
+      "http_ok": true,
+      "highlights": [
+        {
+          "title": "Stress and Resilience in Higher Education Administrators: Exploring the Role of Mindfulness",
+          "meta": "Crossref",
+          "ref": "https://doi.org/10.54014/f1a7-6pnh"
+        },
+        {
+          "title": "Nonreactivity and Resilience to Stress: Gauging the Mindfulness of African American College Students",
+          "meta": "Crossref",
+          "ref": "https://doi.org/10.1007/s12671-019-01203-w"
+        },
+        {
+          "title": "A Systems Approach to Stress and Resilience in Humans: Mindfulness Meditation, Aging, and Cognitive Function",
+          "meta": "Crossref",
+          "ref": "https://doi.org/10.15760/etd.2696"
+        }
+      ]
+    },
+    {
+      "name": "Wikipedia VI — Tư duy hệ thống",
+      "domain": "Trí",
+      "url": "https://vi.wikipedia.org/api/rest_v1/page/summary/T%C6%B0_duy_h%E1%BB%87_th%E1%BB%91ng",
+      "status_code": 200,
+      "http_ok": true,
+      "highlights": [
+        {
+          "title": "Tư duy hệ thống",
+          "meta": "Tư duy hệ thống là quan điểm nhìn nhận thế giới khách quan trong một thể thống nhất không thể tách rời, mà ở đó tất cả các đơn vị, yếu tố cấu thành, các hiện tượng cơ bản sinh ra từ chúng đều có mối liên hệ, tác động qua",
+          "ref": "https://vi.wikipedia.org/wiki/T%C6%B0_duy_h%E1%BB%87_th%E1%BB%91ng"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "owner": "DRHAODUONG",
+  "description": "Danh sách từ cấm y khoa & phóng đại dùng bởi drh_guard.py",
+  "exact_phrases": [
+    "điều trị",
+    "chữa trị",
+    "chữa",
+    "khỏi hẳn",
+    "bác sĩ",
+    "100%",
+    "vĩnh viễn",
+    "cam kết tuyệt đối",
+    "cam kết 100%",
+    "yếu sinh lý",
+    "liệt dương",
+    "thần dược"
+  ],
+  "contextual_words": [
+    "trị"
+  ],
+  "safe_compounds_for_tri": [
+    "giá trị",
+    "quản trị",
+    "chính trị",
+    "trị giá",
+    "bảo trị",
+    "trí trị",
+    "nhân trị",
+    "tự trị",
+    "thống trị",
+    "kinh trị",
+    "duy trì"
+  ],
+  "social_link_rule": {
+    "clean_body": true,
+    "move_urls_to_first_comment": true,
+    "first_comment_header": "BÌNH LUẬN ĐẦU TIÊN (FIRST COMMENT)"
+  }
+}
