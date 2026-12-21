@@ -46,3 +46,8 @@ Mỗi nỗi đau chạy xuyên suốt qua 3 tầng **Shuhari** (*Shu:* 5–7 ngu
 - **Nội dung bên trong:** Vẫn triển khai theo phương pháp tư duy Shuhari (Shu – Ha – Ri) và cấu trúc **Bản chất → Ví dụ → Ứng dụng**.
 - **Tên sách, tiêu đề & ảnh bìa:** TUYỆT ĐỐI KHÔNG đưa các từ `"Cẩm nang Shuhari"`, `"Shuhari"`, `"Suhari"` lên tên sách, tiêu đề, tên tệp xuất bản hay ảnh bìa ở bất kỳ nền tảng nào (Ổ D, Gumroad, Payhip, Amazon KDP, Mạng xã hội).
 - **Quy chuẩn hiển thị bìa:** Chỉ để duy nhất **TÊN EBOOK** ngắn gọn, súc tích, hấp dẫn và khớp trực tiếp với bài viết/chủ đề bên trong (kèm phụ đề ngắn nếu cần và tác giả duy nhất **`DRHAODUONG`**).
+## QUY TẮC BẮT BUỘC ẢNH BÌA CHÂN DUNG THẬT (ÁP DỤNG CHO Ổ D, GUMROAD, PAYHIP, AMAZON KDP, MẠNG XÃ HỘI)
+- **Nguồn ảnh chân dung thật duy nhất đã khóa:** `D:\DRHAODUONG_COOHAI_SUPREME\01_LOI_DIEU_PHOI\anh_goc_sep.png` (bản tách nền trong suốt: `D:\DRHAODUONG_COOHAI_SUPREME\01_LOI_DIEU_PHOI\anh_goc_sep_nobg.png`, dự phòng trong `BO_ANH_GOC_SEP`).
+- **Bảo toàn khuôn mặt thật:** Giữ nguyên khuôn mặt, nụ cười, cặp kính và thần thái của Sếp — TUYỆT ĐỐI không vẽ lại, không làm biến dạng mặt.
+- **Bối cảnh thiết kế:** Nền phía sau thiết kế linh động, sang trọng theo tông màu Quiet Luxury (**Xanh than `#0F172A`**, **Vàng kim `#D4AF37`**, **Trắng ngà `#FAF9F6`**) và phù hợp trực tiếp với chủ đề cuốn sách.
+- **Nhúng đồng bộ:** Ảnh bìa chân dung thật phải xuất hiện đồng bộ trên tệp bìa PNG (`1600×2560px`) và trang 1 của HTML, DOCX, PDF, EPUB.

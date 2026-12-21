@@ -1,14 +1,21 @@
 # -*- coding: utf-8 -*-
 """
-DRHAODUONG Shuhari OS V1000 — Bộ Đóng Gói Ebook Thương Mại Amazon KDP / Gumroad / Skool
-Xuất trọn bộ đơn ngữ tiếng Việt thuần khiết (Unicode NFC, 0 dấu tổ hợp rời, 0 Markdown thô, 0 từ cấm):
-1. EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.html
-2. EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.docx (python-docx)
-3. EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.pdf  (ReportLab 6x9 inches, nhúng font TrueType Windows times.ttf / timesbd.ttf)
-4. EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.epub (EPUB3 chuẩn zipfile)
-5. COVER_SHUHARI_DRHAODUONG_1600x2560_VN_CHUAN.png (1600x2560px, bìa 3 màu Quiet Luxury, font TrueType Windows)
-6. SEO_AMAZON_KDP_GUMROAD_VN_CHUAN.txt (Mô tả sách + 7 từ khóa ngách)
+DRHAODUONG — Bộ Đóng Gói Ebook Thương Mại (Ổ D / Amazon KDP / Gumroad / Payhip)
+Tuân thủ tuyệt đối 2 quy tắc gốc bất biến:
+1. Ảnh bìa BẮT BUỘC dùng ảnh chân dung thật của Sếp (anh_goc_sep_nobg.png / anh_goc_sep.png),
+   giữ nguyên khuôn mặt, nụ cười, cặp kính và thần thái trên nền Quiet Luxury (#0F172A, #D4AF37, #FAF9F6).
+2. TUYỆT ĐỐI không đưa các từ "Cẩm Nang Shuhari", "Shuhari", "Suhari" lên tên sách, tiêu đề hay ảnh bìa.
+   Chỉ để duy nhất TÊN EBOOK ngắn gọn, súc tích, hấp dẫn và khớp chủ đề bên trong.
+
+Xuất trọn bộ 6 tệp đơn ngữ tiếng Việt chuẩn Unicode NFC (kèm nhúng ảnh bìa vào HTML/DOCX/PDF/EPUB):
+1. BIA_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_1600x2560_VN_CHUAN.png (1600x2560px)
+2. EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.html (nhúng ảnh bìa base64)
+3. EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.docx (trang 1 chèn bìa thật)
+4. EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.pdf  (khổ 6x9 inch, trang 1 chèn bìa thật, nhúng font TrueType)
+5. EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.epub (EPUB3 có cover-image & cover.xhtml)
+6. SEO_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.txt
 """
+import base64
 import datetime as dt
 import html
 import json
@@ -19,14 +26,16 @@ import zipfile
 from pathlib import Path
 from typing import Dict, List
 
+import numpy as np
 from docx import Document
-from docx.shared import Pt, RGBColor
-from PIL import Image, ImageDraw, ImageFont
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Inches, Pt, RGBColor
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from reportlab.lib.pagesizes import inch
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import Image as RLImage, PageBreak, Paragraph, SimpleDocTemplate, Spacer
 
 if sys.platform == "win32":
     try:
@@ -36,8 +45,10 @@ if sys.platform == "win32":
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT_DIR / "03_Hoc_Lieu_4D_Va_Ebook"
-POSTS_JSON = ROOT_DIR / "data" / "posts.json"
 PROGRESS_JSON = ROOT_DIR / "04_Cau_Hinh_Mo_Rong" / "shuhari_progress.json"
+
+PORTRAIT_NOBG = Path(r"D:\DRHAODUONG_COOHAI_SUPREME\01_LOI_DIEU_PHOI\anh_goc_sep_nobg.png")
+PORTRAIT_ORIG = Path(r"D:\DRHAODUONG_COOHAI_SUPREME\01_LOI_DIEU_PHOI\anh_goc_sep.png")
 
 FONT_SERIF = r"C:\Windows\Fonts\times.ttf"
 FONT_SERIF_BOLD = r"C:\Windows\Fonts\timesbd.ttf"
@@ -117,7 +128,153 @@ def build_chapters() -> List[Dict[str, str]]:
     return chapters
 
 
-def write_html(chapters: List[Dict[str, str]], out_path: Path) -> None:
+def load_real_portrait() -> Image.Image:
+    """Nạp ảnh chân dung thật đã khóa của Sếp, giữ nguyên tỉ lệ gốc."""
+    if PORTRAIT_NOBG.exists():
+        return Image.open(PORTRAIT_NOBG).convert("RGBA")
+    if PORTRAIT_ORIG.exists():
+        return Image.open(PORTRAIT_ORIG).convert("RGBA")
+    raise FileNotFoundError(f"Không tìm thấy ảnh chân dung gốc tại {PORTRAIT_NOBG} hoặc {PORTRAIT_ORIG}")
+
+
+def make_quiet_luxury_bg(w: int, h: int) -> Image.Image:
+    """Nền Quiet Luxury sang trọng (#0F172A xanh than + ánh sáng vàng kim #D4AF37 ấm áp)."""
+    y = np.linspace(0.0, 1.0, h)[:, None]
+    x = np.linspace(0.0, 1.0, w)[None, :]
+
+    # Quầng sáng studio phía sau chân dung (cx=0.5, cy=0.52)
+    dist2 = ((x - 0.5) / 0.48) ** 2 + ((y - 0.50) / 0.36) ** 2
+    glow = np.exp(-dist2 * 1.45)
+
+    # Quầng vàng kim nhẹ quanh vai/vòng hào quang chủ đề
+    gold_dist2 = ((x - 0.5) / 0.42) ** 2 + ((y - 0.47) / 0.24) ** 2
+    gold_glow = np.exp(-gold_dist2 * 1.8) * 0.22
+
+    # Xanh than #0F172A -> #1E293B -> pha ấm #D4AF37
+    r = np.clip(15 + 19 * glow + 195 * gold_glow - 6 * y, 0, 255)
+    g = np.clip(23 + 25 * glow + 150 * gold_glow - 8 * y, 0, 255)
+    b = np.clip(42 + 34 * glow + 35 * gold_glow - 12 * y, 0, 255)
+
+    arr = np.stack([r, g, b], axis=-1).astype(np.uint8)
+    bg = Image.fromarray(arr).convert("RGBA")
+
+    # Họa tiết đường cung vàng kim tinh tế biểu trưng cho "Bánh xe & 3 trục Thân–Tâm–Trí"
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    cx, cy = w // 2, 1340
+    od.ellipse([cx - 560, cy - 560, cx + 560, cy + 560], outline=(212, 175, 55, 65), width=4)
+    od.ellipse([cx - 485, cy - 485, cx + 485, cy + 485], outline=(250, 249, 246, 38), width=2)
+    od.ellipse([cx - 640, cy - 640, cx + 640, cy + 640], outline=(212, 175, 55, 30), width=2)
+    # Tia ngang tinh gọn
+    od.line([(160, 1340), (310, 1340)], fill=(212, 175, 55, 70), width=2)
+    od.line([(w - 310, 1340), (w - 160, 1340)], fill=(212, 175, 55, 70), width=2)
+
+    return Image.alpha_composite(bg, overlay)
+
+
+def write_cover_png(out_path: Path) -> None:
+    w, h = 1600, 2560
+    canvas = make_quiet_luxury_bg(w, h)
+
+    # Nạp và ghép ảnh chân dung thật của Sếp (giữ nguyên tỉ lệ, không biến dạng khuôn mặt)
+    portrait = load_real_portrait()
+    target_h = 1520
+    scale = target_h / float(portrait.height)
+    target_w = int(round(portrait.width * scale))
+    portrait_rs = portrait.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+    # Khử viền trắng mảnh ở cạnh tách nền bằng làm mờ alpha rất nhẹ (không chạm vùng mặt bên trong)
+    r_ch, g_ch, b_ch, a_ch = portrait_rs.split()
+    a_eroded = a_ch.filter(ImageFilter.MinFilter(3))
+
+    # Mờ dần alpha ở 260px cuối chân áo để hòa mượt vào nền xanh than #0F172A (không còn cạnh cắt ngang)
+    a_np = np.array(a_eroded, dtype=np.float32)
+    tail_h = 260
+    tail_ramp = np.linspace(1.0, 0.0, tail_h) ** 1.35
+    a_np[-tail_h:, :] *= tail_ramp[:, None]
+    a_soft = Image.fromarray(np.clip(a_np, 0, 255).astype(np.uint8))
+    portrait_clean = Image.merge("RGBA", (r_ch, g_ch, b_ch, a_soft))
+
+    px = (w - target_w) // 2
+    py = 735
+
+    # Bóng đổ mềm phía sau vai tạo chiều sâu studio
+    shadow_alpha = a_soft.filter(ImageFilter.GaussianBlur(28))
+    shadow_layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    shadow_tint = Image.new("RGBA", (target_w, target_h), (0, 0, 0, 115))
+    shadow_layer.paste(shadow_tint, (px + 10, py + 18), shadow_alpha)
+    canvas = Image.alpha_composite(canvas, shadow_layer)
+
+    # Ghép chân dung thật của Sếp
+    canvas.paste(portrait_clean, (px, py), portrait_clean)
+
+    # Dải chuyển mờ nhẹ phía trên tên tác giả để tăng độ tương phản
+    fade_h = 460
+    fade_arr = np.zeros((h, w, 4), dtype=np.uint8)
+    ramp = np.linspace(0.0, 1.0, fade_h) ** 1.5
+    fade_arr[h - fade_h:, :, 0] = 15
+    fade_arr[h - fade_h:, :, 1] = 23
+    fade_arr[h - fade_h:, :, 2] = 42
+    fade_arr[h - fade_h:, :, 3] = np.clip(ramp[:, None] * 210, 0, 255).astype(np.uint8)
+    canvas = Image.alpha_composite(canvas, Image.fromarray(fade_arr))
+
+    # Vẽ khung vàng kim & typography Quiet Luxury
+    draw = ImageDraw.Draw(canvas)
+    gold = (212, 175, 55, 255)
+    ivory = (250, 249, 246, 255)
+    shadow_col = (5, 9, 18, 210)
+
+    draw.rectangle([58, 58, w - 58, h - 58], outline=gold, width=7)
+    draw.rectangle([82, 82, w - 82, h - 82], outline=(250, 249, 246, 110), width=2)
+
+    f_eyebrow = ImageFont.truetype(FONT_SANS_BOLD, 34)
+    f_title = ImageFont.truetype(FONT_SERIF_BOLD, 108)
+    f_sub = ImageFont.truetype(FONT_SANS, 44)
+    f_auth = ImageFont.truetype(FONT_SANS_BOLD, 74)
+    f_foot = ImageFont.truetype(FONT_SANS_BOLD, 30)
+
+    def draw_centered_wrap(text: str, font, y_start: int, line_h: int, color, max_w: int = 1320, drop_shadow: bool = False) -> int:
+        words = nfc(text).split()
+        lines, cur = [], ""
+        for wd in words:
+            trial = f"{cur} {wd}".strip()
+            bb = draw.textbbox((0, 0), trial, font=font)
+            if bb[2] - bb[0] <= max_w:
+                cur = trial
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = wd
+        if cur:
+            lines.append(cur)
+        y = y_start
+        for ln in lines:
+            bb = draw.textbbox((0, 0), ln, font=font)
+            x = (w - (bb[2] - bb[0])) // 2
+            if drop_shadow:
+                draw.text((x + 4, y + 5), ln, font=font, fill=shadow_col)
+            draw.text((x, y), ln, font=font, fill=color)
+            y += line_h
+        return y
+
+    # Khối tiêu đề phía trên (sạch hoàn toàn, không chạm mặt Sếp)
+    draw_centered_wrap("THÂN  ·  TÂM  ·  TRÍ", f_eyebrow, 148, 46, gold)
+    draw.line([(560, 214), (w - 560, 214)], fill=gold, width=4)
+
+    y_after_title = draw_centered_wrap(BOOK_TITLE, f_title, 260, 124, gold, max_w=1340, drop_shadow=True)
+    draw.line([(610, y_after_title + 16), (w - 610, y_after_title + 16)], fill=(250, 249, 246, 170), width=3)
+    draw_centered_wrap(BOOK_SUBTITLE, f_sub, y_after_title + 48, 60, ivory, max_w=1260, drop_shadow=True)
+
+    # Khối tác giả phía dưới
+    draw.line([(460, 2215), (w - 460, 2215)], fill=gold, width=4)
+    draw_centered_wrap(AUTHOR, f_auth, 2258, 86, gold, drop_shadow=True)
+    draw_centered_wrap("BẢN TIẾNG VIỆT CHUẨN MỰC", f_foot, 2368, 40, ivory)
+
+    canvas.convert("RGB").save(out_path, "PNG", optimize=True)
+
+
+def write_html(chapters: List[Dict[str, str]], cover_png: Path, out_path: Path) -> None:
+    cover_b64 = base64.b64encode(cover_png.read_bytes()).decode("ascii")
     parts = []
     for ch in chapters:
         parts.append(
@@ -130,40 +287,49 @@ def write_html(chapters: List[Dict[str, str]], out_path: Path) -> None:
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>{html.escape(nfc(BOOK_TITLE))} — {AUTHOR}</title>
 <style>
 *{{box-sizing:border-box}}
-body{{font-family:'Times New Roman',Arial,sans-serif;max-width:740px;margin:40px auto;padding:0 24px;color:#0F172A;line-height:1.75}}
-.cover{{background:#0B1120;color:#F1F5F9;padding:36px 28px;border-radius:14px;border:2px solid #D4AF37;margin-bottom:32px;text-align:center}}
-.cover h1{{color:#D4AF37;margin:0 0 10px;font-size:28px}}
-.cover .sub{{color:#CBD5E1;font-size:16px;margin-bottom:16px}}
-.cover .author{{color:#10B981;font-weight:700;letter-spacing:1.2px}}
-.ch{{margin:22px 0;padding:18px 20px;background:#F8FAFC;border-left:4px solid #10B981;border-radius:8px}}
+body{{font-family:'Times New Roman',Arial,sans-serif;max-width:760px;margin:32px auto;padding:0 20px;color:#0F172A;background:#FAF9F6;line-height:1.75}}
+.cover-wrap{{text-align:center;margin-bottom:34px;background:#0F172A;padding:18px;border-radius:16px;border:2px solid #D4AF37;box-shadow:0 18px 40px rgba(15,23,42,0.28)}}
+.cover-wrap img{{max-width:100%;max-height:780px;height:auto;object-fit:contain;border-radius:10px;display:block;margin:0 auto}}
+.ch{{margin:22px 0;padding:18px 22px;background:#FFFFFF;border-left:4px solid #D4AF37;border-radius:8px;box-shadow:0 4px 14px rgba(15,23,42,0.05)}}
 .ch h2{{color:#0F172A;margin:0 0 10px;font-size:20px}}
 .disclaimer{{margin-top:34px;padding:16px 18px;background:#FEF9EC;border:1px solid #D4AF37;border-radius:8px;font-size:13.5px;color:#334155}}
+footer{{text-align:center;margin-top:20px;font-size:13px;color:#475569}}
 </style>
 </head>
 <body>
-<div class="cover">
-  <h1>{html.escape(nfc(BOOK_TITLE))}</h1>
-  <div class="sub">{html.escape(nfc(BOOK_SUBTITLE))}</div>
-  <div class="author">TÁC GIẢ: {AUTHOR}</div>
+<div class="cover-wrap">
+  <img src="data:image/png;base64,{cover_b64}" alt="Bìa sách {html.escape(nfc(BOOK_TITLE))} — {AUTHOR}">
 </div>
 {''.join(parts)}
 <div class="disclaimer">{html.escape(nfc(DISCLAIMER))}</div>
+<footer>Tác giả duy nhất: {AUTHOR}</footer>
 </body>
 </html>"""
     out_path.write_text(nfc(doc), encoding="utf-8")
 
 
-def write_docx(chapters: List[Dict[str, str]], out_path: Path) -> None:
+def write_docx(chapters: List[Dict[str, str]], cover_png: Path, out_path: Path) -> None:
     d = Document()
+    # Trang 1: Ảnh bìa thật toàn trang
+    p_img = d.add_paragraph()
+    p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img.add_run().add_picture(str(cover_png), width=Inches(5.0))
+    d.add_page_break()
+
+    # Trang 2: Trang tên sách ngắn gọn
     h = d.add_heading(nfc(BOOK_TITLE), level=0)
+    h.alignment = WD_ALIGN_PARAGRAPH.CENTER
     for run in h.runs:
-        run.font.color.rgb = RGBColor(0x0B, 0x11, 0x20)
+        run.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
     p_sub = d.add_paragraph(nfc(BOOK_SUBTITLE))
+    p_sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_sub.runs[0].italic = True
     p_auth = d.add_paragraph(nfc(f"Tác giả: {AUTHOR}"))
+    p_auth.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_auth.runs[0].bold = True
     d.add_page_break()
 
@@ -183,29 +349,35 @@ def write_docx(chapters: List[Dict[str, str]], out_path: Path) -> None:
     d.save(str(out_path))
 
 
-def write_pdf(chapters: List[Dict[str, str]], out_path: Path) -> None:
+def write_pdf(chapters: List[Dict[str, str]], cover_png: Path, out_path: Path) -> None:
     pdfmetrics.registerFont(TTFont("VNSerif", FONT_SERIF))
     pdfmetrics.registerFont(TTFont("VNSerifBold", FONT_SERIF_BOLD))
 
-    s_title = ParagraphStyle("Title", fontName="VNSerifBold", fontSize=22, leading=28, textColor="#0B1120", spaceAfter=12)
-    s_sub = ParagraphStyle("Sub", fontName="VNSerif", fontSize=12, leading=18, textColor="#334155", spaceAfter=16)
-    s_h2 = ParagraphStyle("H2", fontName="VNSerifBold", fontSize=14, leading=20, textColor="#065F46", spaceBefore=12, spaceAfter=6)
+    s_title = ParagraphStyle("Title", fontName="VNSerifBold", fontSize=20, leading=26, textColor="#0F172A", alignment=1, spaceAfter=10)
+    s_sub = ParagraphStyle("Sub", fontName="VNSerif", fontSize=11.5, leading=17, textColor="#334155", alignment=1, spaceAfter=14)
+    s_h2 = ParagraphStyle("H2", fontName="VNSerifBold", fontSize=14, leading=20, textColor="#0F172A", spaceBefore=12, spaceAfter=6)
     s_body = ParagraphStyle("Body", fontName="VNSerif", fontSize=11, leading=16.5, textColor="#1E293B", spaceAfter=8)
     s_disc = ParagraphStyle("Disc", fontName="VNSerif", fontSize=9.5, leading=14, textColor="#475569", spaceBefore=14)
 
     doc = SimpleDocTemplate(
         str(out_path),
         pagesize=(6 * inch, 9 * inch),
-        leftMargin=0.65 * inch,
-        rightMargin=0.65 * inch,
-        topMargin=0.7 * inch,
-        bottomMargin=0.7 * inch,
+        leftMargin=0.55 * inch,
+        rightMargin=0.55 * inch,
+        topMargin=0.55 * inch,
+        bottomMargin=0.55 * inch,
     )
+
+    # Trang 1: Bìa ảnh chân dung thật của Sếp
+    cover_img = RLImage(str(cover_png), width=4.65 * inch, height=7.44 * inch)
+    cover_img.hAlign = "CENTER"
     story = [
-        Spacer(1, 1.4 * inch),
+        cover_img,
+        PageBreak(),
+        Spacer(1, 1.5 * inch),
         Paragraph(html.escape(nfc(BOOK_TITLE)), s_title),
         Paragraph(html.escape(nfc(BOOK_SUBTITLE)), s_sub),
-        Paragraph(html.escape(nfc(f"Tác giả: {AUTHOR}")), s_h2),
+        Paragraph(html.escape(nfc(f"Tác giả: {AUTHOR}")), ParagraphStyle("Auth", fontName="VNSerifBold", fontSize=13, leading=18, textColor="#9A7209", alignment=1)),
         PageBreak(),
     ]
     for ch in chapters:
@@ -220,7 +392,7 @@ def write_pdf(chapters: List[Dict[str, str]], out_path: Path) -> None:
     doc.build(story)
 
 
-def write_epub(chapters: List[Dict[str, str]], out_path: Path) -> None:
+def write_epub(chapters: List[Dict[str, str]], cover_png: Path, out_path: Path) -> None:
     book_id = f"urn:uuid:{uuid.uuid4()}"
     nav_items = "\n".join(
         f"<li><a href='ch{i}.xhtml'>{html.escape(nfc(ch['title']))}</a></li>"
@@ -247,13 +419,24 @@ def write_epub(chapters: List[Dict[str, str]], out_path: Path) -> None:
         f'<dc:creator>{AUTHOR}</dc:creator>'
         f'<dc:language>vi</dc:language>'
         f'<meta property="dcterms:modified">{dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}</meta>'
+        f'<meta name="cover" content="cover-image"/>'
         f'</metadata>'
         f'<manifest>'
+        f'<item id="cover-image" href="cover.png" media-type="image/png" properties="cover-image"/>'
+        f'<item id="cover" href="cover.xhtml" media-type="application/xhtml+xml"/>'
         f'<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>'
         f'{manifest_ch}'
         f'</manifest>'
-        f'<spine>{spine_ch}</spine>'
+        f'<spine><itemref idref="cover"/>{spine_ch}</spine>'
         f'</package>'
+    )
+    cover_xhtml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<html xmlns="http://www.w3.org/1999/xhtml" lang="vi">'
+        f'<head><meta charset="UTF-8"/><title>{html.escape(nfc(BOOK_TITLE))}</title></head>'
+        f'<body style="margin:0;padding:0;text-align:center;background:#0F172A;">'
+        f'<img src="cover.png" alt="Bìa {html.escape(nfc(BOOK_TITLE))}" style="max-width:100%;height:auto;object-fit:contain;"/>'
+        '</body></html>'
     )
     nav_xhtml = (
         '<?xml version="1.0" encoding="UTF-8"?>'
@@ -266,7 +449,9 @@ def write_epub(chapters: List[Dict[str, str]], out_path: Path) -> None:
         zf.writestr("mimetype", "application/epub+zip", compress_type=zipfile.ZIP_STORED)
         zf.writestr("META-INF/container.xml", container_xml)
         zf.writestr("OEBPS/content.opf", content_opf)
-        zf.writestr("OEBPS/nav.xhtml", nav_xhtml)
+        zf.writestr("OEBPS/cover.png", cover_png.read_bytes())
+        zf.writestr("OEBPS/cover.xhtml", nfc(cover_xhtml))
+        zf.writestr("OEBPS/nav.xhtml", nfc(nav_xhtml))
         for i, ch in enumerate(chapters, 1):
             body = (
                 '<?xml version="1.0" encoding="UTF-8"?>'
@@ -282,60 +467,6 @@ def write_epub(chapters: List[Dict[str, str]], out_path: Path) -> None:
             zf.writestr(f"OEBPS/ch{i}.xhtml", nfc(body))
 
 
-def write_cover_png(out_path: Path) -> None:
-    w, h = 1600, 2560
-    img = Image.new("RGB", (w, h), (11, 17, 32))
-    draw = ImageDraw.Draw(img)
-
-    # 3-Color Quiet Luxury Cover: Midnight Navy (#0B1120), Metallic Gold (#D4AF37), Emerald (#10B981)
-    draw.rectangle([72, 72, w - 72, h - 72], outline=(212, 175, 55), width=8)
-    draw.rectangle([104, 104, w - 104, h - 104], outline=(16, 185, 129), width=3)
-
-    f_tag = ImageFont.truetype(FONT_SANS_BOLD, 42)
-    f_title = ImageFont.truetype(FONT_SERIF_BOLD, 108)
-    f_sub = ImageFont.truetype(FONT_SANS, 50)
-    f_auth = ImageFont.truetype(FONT_SANS_BOLD, 66)
-
-    def draw_centered_wrap(text: str, font, y_start: int, line_h: int, color, max_w: int = 1280) -> int:
-        words = nfc(text).split()
-        lines, cur = [], ""
-        for wd in words:
-            t = f"{cur} {wd}".strip()
-            bb = draw.textbbox((0, 0), t, font=font)
-            if bb[2] - bb[0] <= max_w:
-                cur = t
-            else:
-                if cur:
-                    lines.append(cur)
-                cur = wd
-        if cur:
-            lines.append(cur)
-        y = y_start
-        for ln in lines:
-            bb = draw.textbbox((0, 0), ln, font=font)
-            x = (w - (bb[2] - bb[0])) // 2
-            draw.text((x, y), ln, font=font, fill=color)
-            y += line_h
-        return y
-
-    draw_centered_wrap("THÂN – TÂM – TRÍ", f_tag, 310, 58, (16, 185, 129))
-    draw.line([(420, 420), (w - 420, 420)], fill=(212, 175, 55), width=5)
-
-    y_after = draw_centered_wrap(BOOK_TITLE, f_title, 620, 136, (212, 175, 55))
-    draw.line([(560, y_after + 60), (w - 560, y_after + 60)], fill=(16, 185, 129), width=5)
-    draw_centered_wrap(BOOK_SUBTITLE, f_sub, y_after + 140, 74, (226, 232, 240), max_w=1200)
-
-    # Geometric quiet-luxury emblem
-    cx, cy = w // 2, 1780
-    draw.ellipse([cx - 170, cy - 170, cx + 170, cy + 170], outline=(212, 175, 55), width=6)
-    draw.ellipse([cx - 115, cy - 115, cx + 115, cy + 115], outline=(16, 185, 129), width=4)
-    draw_centered_wrap("35+", f_title, cy - 64, 108, (248, 250, 252))
-
-    draw_centered_wrap(f"TÁC GIẢ DUY NHẤT: {AUTHOR}", f_auth, 2170, 82, (212, 175, 55))
-    draw_centered_wrap("BẢN TIẾNG VIỆT CHUẨN MỰC", f_tag, 2295, 54, (148, 163, 184))
-    img.save(out_path, "PNG")
-
-
 def write_seo_metadata(out_path: Path) -> None:
     content = nfc(
         f"TIÊU ĐỀ SÁCH: {BOOK_TITLE}\n"
@@ -343,7 +474,7 @@ def write_seo_metadata(out_path: Path) -> None:
         f"TÁC GIẢ: {AUTHOR}\n\n"
         "MÔ TẢ SÁCH CHUẨN SEO AMAZON KDP & GUMROAD:\n"
         "Bạn có thấy sau tuổi 35, lịch làm việc vẫn dày đặc nhưng nguồn năng lượng lại hao hụt nhanh hơn trước? "
-        "Cuốn cẩm nang này không nói những lý thuyết xa vời. Mình chia sẻ lại bảy nguyên lý giản dị theo cấu trúc "
+        "Cuốn sách này không nói những lý thuyết xa vời. Mình chia sẻ lại bảy nguyên lý giản dị theo cấu trúc "
         "Bản chất, Ví dụ và Ứng dụng để bạn chăm sóc lại cỗ xe đời người trên ba trục Thân, Tâm và Trí. "
         "Từng chương sách giúp bạn ngủ sâu hơn, ưu tiên đúng việc dài hạn theo Ô 2 Kim Cương, giữ tâm tĩnh như gốc bonsai "
         "qua giông bão và ứng dụng quy tắc 80–10–10 để xây dựng mô hình làm việc tinh gọn một người.\n\n"
@@ -364,21 +495,22 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     chapters = build_chapters()
 
+    p_cover = OUT_DIR / "BIA_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_1600x2560_VN_CHUAN.png"
     p_html = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.html"
     p_docx = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.docx"
     p_pdf = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.pdf"
     p_epub = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.epub"
-    p_cover = OUT_DIR / "BIA_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_1600x2560_VN_CHUAN.png"
     p_seo = OUT_DIR / "SEO_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.txt"
 
-    write_html(chapters, p_html)
-    write_docx(chapters, p_docx)
-    write_pdf(chapters, p_pdf)
-    write_epub(chapters, p_epub)
+    # Tạo ảnh bìa thật trước để nhúng vào cả HTML, DOCX, PDF và EPUB
     write_cover_png(p_cover)
+    write_html(chapters, p_cover, p_html)
+    write_docx(chapters, p_cover, p_docx)
+    write_pdf(chapters, p_cover, p_pdf)
+    write_epub(chapters, p_cover, p_epub)
     write_seo_metadata(p_seo)
 
-    print("=== ĐÃ ĐÓNG GÓI EBOOK BẢO DƯỠNG CỖ XE ĐỜI NGƯỜI (DRHAODUONG) ===")
+    print("=== ĐÃ ĐÓNG GÓI EBOOK BẢO DƯỠNG CỖ XE ĐỜI NGƯỜI (BÌA CHÂN DUNG THẬT — DRHAODUONG) ===")
     all_outputs = [p_html, p_docx, p_pdf, p_epub, p_cover, p_seo]
     for p in all_outputs:
         print(f"  [OK] {p.name} ({p.stat().st_size:,} bytes)")
