@@ -51,3 +51,9 @@ Mỗi nỗi đau chạy xuyên suốt qua 3 tầng **Shuhari** (*Shu:* 5–7 ngu
 - **Bảo toàn khuôn mặt thật:** Giữ nguyên khuôn mặt, nụ cười, cặp kính và thần thái của Sếp — TUYỆT ĐỐI không vẽ lại, không làm biến dạng mặt.
 - **Bối cảnh thiết kế:** Nền phía sau thiết kế linh động, sang trọng theo tông màu Quiet Luxury (**Xanh than `#0F172A`**, **Vàng kim `#D4AF37`**, **Trắng ngà `#FAF9F6`**) và phù hợp trực tiếp với chủ đề cuốn sách.
 - **Nhúng đồng bộ:** Ảnh bìa chân dung thật phải xuất hiện đồng bộ trên tệp bìa PNG (`1600×2560px`) và trang 1 của HTML, DOCX, PDF, EPUB.
+## QUY TẮC BẮT BUỘC XUẤT BẢN ĐƠN NGỮ THUẦN KHIẾT ĐỘC LẬP (`_VN_CHUAN` & `_EN_US_CHUAN`)
+- **Mọi Ebook (cùng một nội dung) bắt buộc xuất thành ĐÚNG 02 bản độc lập tách biệt hoàn toàn:**
+  1. **Bản `_VN_CHUAN`:** 100% tiếng Việt chuẩn chính tả Việt Nam (chuẩn hóa Unicode NFC, font TrueType Windows `.ttf` đầy đủ dấu, từ ảnh bìa, tiêu đề, ruột sách, mô tả đến trang Miễn trừ trách nhiệm y tế). TUYỆT ĐỐI KHÔNG lẫn tiếng Anh.
+  2. **Bản `_EN_US_CHUAN`:** 100% tiếng Anh chuẩn Mỹ (khổ 6×9 inch cho Amazon KDP, từ ảnh bìa, tiêu đề, ruột sách, siêu dữ liệu đến trang Educational Disclaimer). TUYỆT ĐỐI KHÔNG lẫn bất kỳ chữ tiếng Việt có dấu nào.
+- **Nghiêm cấm trộn hoặc xen kẽ Anh – Việt** trong cùng một tệp sách trên mọi nền tảng (Ổ D, Gumroad, Payhip, Amazon KDP, Mạng xã hội).
+- **Nghiệm thu bắt buộc:** Chạy `python C:\DRHAODUONG_SUPREME\qa_verify_drhaoduong.py <thư_mục>` đạt 100% PASS cả 3 lớp trước khi bàn giao.
