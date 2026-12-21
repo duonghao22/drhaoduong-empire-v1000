@@ -200,6 +200,12 @@ def main() -> int:
         out_mp4 = CLIP_DIR / f"highlight_{i:02d}_{src_video.stem}.mp4"
         export_vertical_clip(ffmpeg_bin, src_video, st, en, head, out_mp4)
         print(f"[OK] Clip {i}: {out_mp4} ({st:.1f}s -> {en:.1f}s)")
+        try:
+            sys.path.insert(0, str(BASE_DIR.parent / "scripts"))
+            from sync_daily_report_d import mirror_files
+            mirror_files([out_mp4])
+        except Exception:
+            pass
     return 0
 
 

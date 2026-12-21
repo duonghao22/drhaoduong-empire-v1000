@@ -69,6 +69,9 @@ def main() -> int:
             )
         else:
             print("[OK] Không có thay đổi mới cần đẩy lên GitHub Pages.")
+    sync_py = ROOT_DIR / "scripts" / "sync_daily_report_d.py"
+    if sync_py.exists():
+        subprocess.run([sys.executable, str(sync_py), "--scan-today"], cwd=str(ROOT_DIR))
     return 0 if qa.returncode == 0 else 1
 
 

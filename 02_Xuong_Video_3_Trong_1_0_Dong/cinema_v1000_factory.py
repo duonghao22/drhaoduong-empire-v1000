@@ -397,6 +397,13 @@ async def run_factory(script_path: Path) -> None:
     shutil.copy2(out_9x16, v1001_dir / "video_9x16.mp4")
     shutil.copy2(out_16x9, v1001_dir / "video_16x9.mp4")
     shutil.copy2(grid_jpg, v1001_dir / "grid_audit.jpg")
+    try:
+        sys.path.insert(0, str(BASE_DIR.parent / "scripts"))
+        from sync_daily_report_d import mirror_files
+        mirror_files([v1001_dir / "video_9x16.mp4", v1001_dir / "video_16x9.mp4", v1001_dir / "grid_audit.jpg"])
+        print("[D:] Đã sao chép video MP4 & grid_audit.jpg vào D:\\BAO_CAO_HANG_NGAY.")
+    except Exception:
+        pass
 
     # Cleanup temp audio chunks
     audio_list.unlink(missing_ok=True)

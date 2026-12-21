@@ -29,9 +29,10 @@
 - Ưu tiên tuyệt đối công cụ cục bộ miễn phí: `Python`, `edge-tts`, `Pillow`, `FFmpeg`, `HTML/CSS/JS thuần`, `GitHub Pages`, `Windows Task Scheduler`.
 - Không tự ý gọi API trả phí. Cấu hình dự phòng đa mô hình lưu tại `04_Cau_Hinh_Mo_Rong/api_bridge.json` chỉ tham chiếu tên biến môi trường, tuyệt đối không lưu khóa thật vào kho Git công khai.
 
-## 6. Bảo toàn Dữ liệu
+## 6. Bảo toàn Dữ liệu & Lưu trữ Báo Cáo Hàng Ngày Trên Ổ D
 - Kho bài giảng 4D lưu theo cấu trúc `posts/YYYY-MM-DD-HHMM/index.html`, tuyệt đối không ghi đè bài cũ.
 - Trước mỗi nâng cấp, `self_evolver.py` tự sao lưu `04_Cau_Hinh_Mo_Rong/*.json` vào `07_Nhat_Ky_Tu_Nang_Cap/backups/YYYY-MM-DD/`.
+- **Kỷ luật lưu trữ tập trung:** Mọi thành phẩm mới xuất xưởng (PDF, DOCX, EPUB, bài viết, báo cáo, học liệu 4D, video MP4) đều tự động sao chép thêm 1 bản (qua `scripts/sync_daily_report_d.py`) vào đúng 1 thư mục duy nhất trên ổ D: **`D:\BAO_CAO_HANG_NGAY\YYYY-MM-DD\`** chia sẵn 3 thư mục con (`01_Ebook_PDF_DOCX`, `02_Bai_Viet_Va_Bao_Cao`, `03_Video_MP4_Va_Hinh_Anh`) kèm tệp mục lục `00_MUC_LUC_HOM_NAY.html`.
 
 ## 7. Nhật ký Tự Tiến Hóa (Self-Evolution Log)
 - **2026-12-20:** Khởi tạo Hiến pháp V1000 tại `C:\DRHAODUONG_SUPREME\DRHAODUONG_EMPIRE_V1000`. Kích hoạt đủ 8 phân hệ cốt lõi.

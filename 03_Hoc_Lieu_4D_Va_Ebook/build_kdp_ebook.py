@@ -379,8 +379,16 @@ def main() -> int:
     write_seo_metadata(p_seo)
 
     print("=== ĐÃ ĐÓNG GÓI THƯƠNG PHẨM SHUHARI (DRHAODUONG) ===")
-    for p in [p_html, p_docx, p_pdf, p_epub, p_cover, p_seo]:
+    all_outputs = [p_html, p_docx, p_pdf, p_epub, p_cover, p_seo]
+    for p in all_outputs:
         print(f"  [OK] {p.name} ({p.stat().st_size:,} bytes)")
+    try:
+        sys.path.insert(0, str(ROOT_DIR / "scripts"))
+        from sync_daily_report_d import mirror_files
+        copied = mirror_files(all_outputs)
+        print(f"  [D:] Đã sao chép {len(copied)} tệp vào D:\\BAO_CAO_HANG_NGAY\\{dt.datetime.now().strftime('%Y-%m-%d')}")
+    except Exception as exc:
+        print(f"  [WARN] Bỏ qua đồng bộ ổ D: {exc}")
     return 0
 
 

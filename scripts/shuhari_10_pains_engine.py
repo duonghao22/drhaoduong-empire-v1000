@@ -309,6 +309,13 @@ def run_pain(pain_id: int, with_video: bool = False) -> int:
     if with_video:
         subprocess.run([sys.executable, str(VIDEO_PY), "--script", str(script_path)])
 
+    try:
+        from sync_daily_report_d import mirror_files
+        mirror_files([shu_path, ha_path, pack_path, post_html])
+        print("[D:] Đã sao chép thành phẩm Shuhari vào D:\\BAO_CAO_HANG_NGAY.")
+    except Exception:
+        pass
+
     print(f"[OK] Hoàn tất Shuhari #{pain_id}!")
     print(f"  - Shu (HTTP 200): {shu_path}")
     print(f"  - Ha: {ha_path}")

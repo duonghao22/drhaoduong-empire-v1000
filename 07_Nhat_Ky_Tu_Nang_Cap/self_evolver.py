@@ -281,6 +281,13 @@ def main() -> int:
     backups = backup_configs(today_str)
     removed_tmp = cleanup_temp_files()
     append_logs(today_str, now_iso, http200_count, len(results), backups, removed_tmp, metric_insight)
+    try:
+        sys.path.insert(0, str(ROOT_DIR / "scripts"))
+        from sync_daily_report_d import mirror_files
+        digest_html = digest_path.with_suffix(".html")
+        mirror_files([digest_path, digest_html], date_str=today_str)
+    except Exception:
+        pass
 
     print(f"[OK] Nguồn HTTP 200: {http200_count}/{len(results)}")
     print(f"[OK] Bản tin sáng: {digest_path}")

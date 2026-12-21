@@ -1029,6 +1029,12 @@ def publish_post(
         }
         posts.insert(0, entry)
         POSTS_JSON.write_text(json.dumps(posts, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        sys.path.insert(0, str(ROOT_DIR / "scripts"))
+        from sync_daily_report_d import mirror_files
+        mirror_files([html_path])
+    except Exception:
+        pass
     return html_path
 
 

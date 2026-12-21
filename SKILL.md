@@ -36,6 +36,7 @@ Mỗi nỗi đau chạy xuyên suốt qua 3 tầng **Shuhari** (*Shu:* 5–7 ngu
 - **6 Công cụ cục bộ CPU-Only (`127.0.0.1:8101–8106`):** Stirling-PDF, Actual Budget, Memos, Excalidraw Studio, LosslessCut, OpenHabitTracker.
 - **Cổng Thả Ảnh 24/7 (`watchdog`):** Thả ảnh vào `01_THA_ANH_VAO_DAY` → sau 3 giây tự xuất Web 4D + Video MP4 có lời thoại.
 - **Điều khiển từ xa Telegram cả khi tắt máy (`04_Cau_Hinh_Mo_Rong/task_queue.json`):** `/trangthai`, `/giaoviec`, `/duyet`, `/ngu`, `/tatmay`.
+- **Đồng bộ Báo cáo & Thành phẩm Hàng ngày (Ổ D):** Mọi thành phẩm mới xuất xưởng (PDF, DOCX, EPUB, bài viết, báo cáo, học liệu 4D, video MP4) đều tự động sao chép thêm 1 bản (qua `scripts/sync_daily_report_d.py`) vào **`D:\BAO_CAO_HANG_NGAY\YYYY-MM-DD\`** kèm mục lục `00_MUC_LUC_HOM_NAY.html`.
 - **Thang Giá Trị 4 Tầng (Tặng / Bán trên Mạng xã hội, Gumroad, Skool, Amazon KDP):**
   - **Tầng 1 (Quà tặng phễu miễn phí / Lead Magnet):** Bản đồ 10 Nỗi Đau & Cẩm nang Shuhari 1 trang + Web 4D Demo.
   - **Tầng 2 (Ebook Thương mại Amazon KDP / Gumroad):** Xuất trọn bộ 7 chương (bìa 3 màu `1600x2560px`, trang Miễn trừ trách nhiệm y tế, định dạng `.html`, `.docx`, `.pdf`, `.epub`) kèm SEO Amazon Book Description & 7 từ khóa ngách.
