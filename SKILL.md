@@ -42,3 +42,7 @@ Mỗi nỗi đau chạy xuyên suốt qua 3 tầng **Shuhari** (*Shu:* 5–7 ngu
   - **Tầng 2 (Ebook Thương mại Amazon KDP / Gumroad):** Xuất trọn bộ 7 chương (bìa 3 màu `1600x2560px`, trang Miễn trừ trách nhiệm y tế, định dạng `.html`, `.docx`, `.pdf`, `.epub`) kèm SEO Amazon Book Description & 7 từ khóa ngách.
   - **Tầng 3 (Bộ Skill & Quy trình B2B SOP):** Chuyển giao trọn bộ `SKILL.md` + `catalog.json` + `forbidden_words.json` + `task_queue.json` + `auto_publish_github.ps1`.
   - **Tầng 4 (Đồng hành 1-1 / Founding Member):** Cố vấn trực tiếp thiết lập hệ thống 1-1-1 Business và bảo dưỡng Thân – Tâm – Trí.
+## QUY TẮC BẮT BUỘC ĐẶT TÊN EBOOK (ÁP DỤNG CHO Ổ D, GUMROAD, PAYHIP, AMAZON KDP, MẠNG XÃ HỘI)
+- **Nội dung bên trong:** Vẫn triển khai theo phương pháp tư duy Shuhari (Shu – Ha – Ri) và cấu trúc **Bản chất → Ví dụ → Ứng dụng**.
+- **Tên sách, tiêu đề & ảnh bìa:** TUYỆT ĐỐI KHÔNG đưa các từ `"Cẩm nang Shuhari"`, `"Shuhari"`, `"Suhari"` lên tên sách, tiêu đề, tên tệp xuất bản hay ảnh bìa ở bất kỳ nền tảng nào (Ổ D, Gumroad, Payhip, Amazon KDP, Mạng xã hội).
+- **Quy chuẩn hiển thị bìa:** Chỉ để duy nhất **TÊN EBOOK** ngắn gọn, súc tích, hấp dẫn và khớp trực tiếp với bài viết/chủ đề bên trong (kèm phụ đề ngắn nếu cần và tác giả duy nhất **`DRHAODUONG`**).

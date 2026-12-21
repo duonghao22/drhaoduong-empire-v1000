@@ -44,7 +44,7 @@ FONT_SERIF_BOLD = r"C:\Windows\Fonts\timesbd.ttf"
 FONT_SANS_BOLD = r"C:\Windows\Fonts\arialbd.ttf"
 FONT_SANS = r"C:\Windows\Fonts\arial.ttf"
 
-BOOK_TITLE = "Cẩm Nang Shuhari: Bảo Dưỡng Cỗ Xe Đời Người"
+BOOK_TITLE = "BẢO DƯỠNG CỖ XE ĐỜI NGƯỜI"
 BOOK_SUBTITLE = "Bảy nguyên lý Thân – Tâm – Trí và hệ thống 1-1-1 dành cho nam giới ngoài 35 tuổi"
 AUTHOR = "DRHAODUONG"
 DISCLAIMER = (
@@ -101,7 +101,7 @@ def build_chapters() -> List[Dict[str, str]]:
             "title": "Chương 6: Đóng gói kinh nghiệm sống thành thang giá trị 4 tầng",
             "essence": "Trải nghiệm thật của người ngoài 35 tuổi là tài sản quý khi được sắp xếp rõ ràng theo cấu trúc Bản chất, Ví dụ và Ứng dụng.",
             "example": "Từ quà tặng miễn phí một trang đến sổ tay thực hành, sách điện tử và cố vấn trực tiếp một kèm một.",
-            "application": "Mỗi tuần chuyển hóa một chủ đề trong danh sách mười nỗi đau Shuhari thành học liệu không ghi đè.",
+            "application": "Mỗi tuần chuyển hóa một chủ đề trọng tâm của nam giới ngoài 35 tuổi thành học liệu thực hành không ghi đè.",
         },
         {
             "title": "Chương 7: Đi chậm một nhịp để đi xa nhiều năm",
@@ -318,7 +318,7 @@ def write_cover_png(out_path: Path) -> None:
             y += line_h
         return y
 
-    draw_centered_wrap("ẤN PHẨM SHUHARI · THÂN – TÂM – TRÍ", f_tag, 310, 58, (16, 185, 129))
+    draw_centered_wrap("THÂN – TÂM – TRÍ", f_tag, 310, 58, (16, 185, 129))
     draw.line([(420, 420), (w - 420, 420)], fill=(212, 175, 55), width=5)
 
     y_after = draw_centered_wrap(BOOK_TITLE, f_title, 620, 136, (212, 175, 55))
@@ -354,7 +354,7 @@ def write_seo_metadata(out_path: Path) -> None:
         "4. ưu tiên ô 2 kim cương quản lý năng lượng\n"
         "5. mô hình kinh doanh một người 1-1-1\n"
         "6. ứng dụng công nghệ AI tinh gọn không cần lập trình\n"
-        "7. phương pháp shuhari phát triển bản thân bền bỉ\n\n"
+        "7. bảo dưỡng cỗ xe đời người phát triển bản thân bền bỉ\n\n"
         f"{DISCLAIMER}\n"
     )
     out_path.write_text(content, encoding="utf-8")
@@ -364,12 +364,12 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     chapters = build_chapters()
 
-    p_html = OUT_DIR / "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.html"
-    p_docx = OUT_DIR / "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.docx"
-    p_pdf = OUT_DIR / "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.pdf"
-    p_epub = OUT_DIR / "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.epub"
-    p_cover = OUT_DIR / "COVER_SHUHARI_DRHAODUONG_1600x2560_VN_CHUAN.png"
-    p_seo = OUT_DIR / "SEO_AMAZON_KDP_GUMROAD_VN_CHUAN.txt"
+    p_html = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.html"
+    p_docx = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.docx"
+    p_pdf = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.pdf"
+    p_epub = OUT_DIR / "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.epub"
+    p_cover = OUT_DIR / "BIA_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_1600x2560_VN_CHUAN.png"
+    p_seo = OUT_DIR / "SEO_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.txt"
 
     write_html(chapters, p_html)
     write_docx(chapters, p_docx)
@@ -378,7 +378,7 @@ def main() -> int:
     write_cover_png(p_cover)
     write_seo_metadata(p_seo)
 
-    print("=== ĐÃ ĐÓNG GÓI THƯƠNG PHẨM SHUHARI (DRHAODUONG) ===")
+    print("=== ĐÃ ĐÓNG GÓI EBOOK BẢO DƯỠNG CỖ XE ĐỜI NGƯỜI (DRHAODUONG) ===")
     all_outputs = [p_html, p_docx, p_pdf, p_epub, p_cover, p_seo]
     for p in all_outputs:
         print(f"  [OK] {p.name} ({p.stat().st_size:,} bytes)")

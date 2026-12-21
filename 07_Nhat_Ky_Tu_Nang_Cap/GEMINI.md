@@ -40,3 +40,7 @@
 - **2026-12-20 (11:17):** Tự tiến hóa hoàn tất — 3/3 nguồn đạt HTTP 200, sao lưu 6 cấu hình, dọn 0 tệp tạm.
 
 - **2026-12-20 (15:36):** Tự tiến hóa Shuhari OS — 4/4 nguồn HTTP 200, sao lưu 7 cấu hình, dọn 0 tệp tạm. Bài học 24h: Kênh nổi bật 24h: facebook_personal (06:30) đạt 72 lượt lưu — ưu tiên nhân bản cấu trúc chủ đề 'Ngủ sâu và nhịp bảo dưỡng cỗ xe đời người'.
+## QUY TẮC BẮT BUỘC ĐẶT TÊN EBOOK (ÁP DỤNG CHO Ổ D, GUMROAD, PAYHIP, AMAZON KDP, MẠNG XÃ HỘI)
+- **Nội dung bên trong:** Vẫn triển khai theo phương pháp tư duy Shuhari (Shu – Ha – Ri) và cấu trúc **Bản chất → Ví dụ → Ứng dụng**.
+- **Tên sách, tiêu đề & ảnh bìa:** TUYỆT ĐỐI KHÔNG đưa các từ `"Cẩm nang Shuhari"`, `"Shuhari"`, `"Suhari"` lên tên sách, tiêu đề, tên tệp xuất bản hay ảnh bìa ở bất kỳ nền tảng nào (Ổ D, Gumroad, Payhip, Amazon KDP, Mạng xã hội).
+- **Quy chuẩn hiển thị bìa:** Chỉ để duy nhất **TÊN EBOOK** ngắn gọn, súc tích, hấp dẫn và khớp trực tiếp với bài viết/chủ đề bên trong (kèm phụ đề ngắn nếu cần và tác giả duy nhất **`DRHAODUONG`**).

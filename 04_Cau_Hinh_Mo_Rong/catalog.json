@@ -230,18 +230,18 @@
     },
     {
       "id": "t2-goi-ebook-shuhari-kdp-gumroad",
-      "title": "Bộ Ebook Shuhari 7 Chương (HTML / DOCX / PDF / EPUB + Bìa)",
+      "title": "Ebook Bảo Dưỡng Cỗ Xe Đời Người (HTML / DOCX / PDF / EPUB + Bìa)",
       "group": "Kinh Doanh",
       "tier": "T2",
       "tier_label": "Tầng 2 — Sản Phẩm Nhập Môn ($27–$47)",
       "price": "$27",
       "badge": "VIP",
-      "summary": "Đóng gói trọn bộ thương phẩm sách điện tử thuần Việt NFC kèm bìa 3 màu 1600x2560px và bộ từ khóa SEO KDP.",
-      "essence": "Một lần biên tập chuẩn chỉnh để phát hành đồng thời trên Amazon KDP, Gumroad và Skool.",
+      "summary": "Đóng gói trọn bộ sách điện tử thuần Việt NFC kèm bìa 3 màu 1600x2560px và bộ từ khóa SEO Amazon KDP.",
+      "essence": "Một lần biên tập chuẩn chỉnh để phát hành đồng thời trên Amazon KDP, Gumroad, Payhip và Skool.",
       "example": "Tự động xuất đủ 6 tệp gồm HTML, DOCX, PDF khổ 6x9 inch, EPUB3, ảnh bìa và mô tả SEO.",
       "application": "Chạy build_kdp_ebook.py và kiểm duyệt qua drh_guard.py trước khi đăng bán.",
       "command": "python 03_Hoc_Lieu_4D_Va_Ebook/build_kdp_ebook.py",
-      "url": "./03_Hoc_Lieu_4D_Va_Ebook/EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.html"
+      "url": "./03_Hoc_Lieu_4D_Va_Ebook/EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.html"
     },
     {
       "id": "t3-cong-tha-anh-watchdog-247",

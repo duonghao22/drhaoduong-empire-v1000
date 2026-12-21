@@ -232,15 +232,15 @@ def collect_latest_v1000() -> List[Path]:
         if fp.exists():
             picks.append(fp)
 
-    # Bộ Ebook Shuhari thương mại mới nhất
+    # Bộ Ebook thương mại mới nhất
     edir = V1000_ROOT / "03_Hoc_Lieu_4D_Va_Ebook"
     for name in (
-        "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.html",
-        "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.docx",
-        "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.pdf",
-        "EBOOK_SHUHARI_DRHAODUONG_VN_CHUAN.epub",
-        "COVER_SHUHARI_DRHAODUONG_1600x2560_VN_CHUAN.png",
-        "SEO_AMAZON_KDP_GUMROAD_VN_CHUAN.txt",
+        "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.html",
+        "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.docx",
+        "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.pdf",
+        "EBOOK_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.epub",
+        "BIA_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_1600x2560_VN_CHUAN.png",
+        "SEO_BAO_DUONG_CO_XE_DOI_NGUOI_DRHAODUONG_VN_CHUAN.txt",
     ):
         fp = edir / name
         if fp.exists():
